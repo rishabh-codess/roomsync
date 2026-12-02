@@ -31,7 +31,7 @@ Set `DATABASE_URL` to a local PostgreSQL database to test the production databas
 ## Deploy to Render
 
 1. Push the repository to a Git provider and create a Render Blueprint from `render.yaml`. Supply an existing PostgreSQL URL through Render's environment settings.
-2. Configure SMTP using `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `DEFAULT_FROM_EMAIL`. Defaults assume port 587 with TLS. Set `EMAIL_PORT` and `EMAIL_USE_TLS` if required by your provider.
+2. Configure SMTP using `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `DEFAULT_FROM_EMAIL`. The default Django configuration uses port 587 with STARTTLS. The Free Render Blueprint sets port 2525 because Render blocks ports 25, 465 and 587 on Free web services. Choose a provider that supports STARTTLS on port 2525, or set the correct port on a compatible hosting plan. See [Render SMTP limits](https://render.com/articles/can-i-send-email-over-smtp-from-render).
 3. Configure the AWS bucket, region, access key ID and secret access key for durable production media. Keep the bucket private and grant the application permission to read, write and delete objects there. Set `AWS_S3_ENDPOINT_URL` if using an S3-compatible provider that requires a custom endpoint. Render's local filesystem is ephemeral unless you configure a persistent disk and point `MEDIA_ROOT` at it.
 4. For a custom domain, add it to `ALLOWED_HOSTS` and put the complete HTTPS origin in `CSRF_TRUSTED_ORIGINS`. The Blueprint generates `SECRET_KEY`. Keep it stable across deploys.
 5. Back up the database before deploying changes. The provided Blueprint runs `collectstatic` and `migrate --noinput` during build. On paid Render web services, migrations can be moved to the pre-deploy command.
@@ -42,4 +42,3 @@ Set `DATABASE_URL` to a local PostgreSQL database to test the production databas
 Verification badges confirm email ownership. Staff can review verification requests without collecting identity documents. Matching examines data members supply about their housing and household preferences. Compatibility ranking evaluates up to 500 filtered profiles and the dashboard scores up to 300 recent candidates. Use Newest or Lowest budget to page through the full discovery catalog. Public descriptions and photos are member-authored. Staff should review reports promptly. The landing photograph is an illustration and does not represent a listing.
 
 [Product requirements](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [HTTP routes](docs/API_DOCUMENTATION.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
-

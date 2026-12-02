@@ -99,14 +99,15 @@ class Workflows(TestCase):
         user.email_verified_at = timezone.now()
         user.save()
         photo_url = reverse("protected-image", args=[profile.photo.name])
+        self.assertContains(self.client.get(reverse("onboarding", args=[1])), photo_url)
         public_image = Client().get(photo_url)
         self.assertEqual(public_image.status_code, 200)
-        public_image.close()
+        self.assertTrue(b"".join(public_image.streaming_content))
         self.client.post(reverse("privacy"))
         self.assertEqual(Client().get(photo_url).status_code, 404)
         owner_image = self.client.get(photo_url)
         self.assertEqual(owner_image.status_code, 200)
-        owner_image.close()
+        self.assertTrue(b"".join(owner_image.streaming_content))
 
     def test_listing_management_and_search(self):
         data = {"title": "Fictional green room", "description": "Test listing", "location": self.location.pk,
@@ -206,6 +207,3 @@ class MatchingTests(TestCase):
         result = compatibility(self.a, self.b)
         self.assertEqual(result.score, 100)
         self.assertIn("Compatible sleeping schedules", result.explanations)
-
-
-
