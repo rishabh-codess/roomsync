@@ -30,7 +30,7 @@ Set `DATABASE_URL` to a local PostgreSQL database to test the production databas
 
 ## Deploy to Render
 
-1. Push the repository to a Git provider and create a Render Blueprint from `render.yaml`. Supply an existing PostgreSQL URL through Render's environment settings.
+1. Push the repository to a Git provider and create a Render Blueprint from `render.yaml`. The Blueprint provisions a private Free Render PostgreSQL database for the preview. Free databases expire after 30 days. For a lasting deployment, move to a durable database before collecting real member data. See [Render Free limits](https://render.com/docs/free).
 2. Configure SMTP using `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `DEFAULT_FROM_EMAIL`. The default Django configuration uses port 587 with STARTTLS. The Free Render Blueprint sets port 2525 because Render blocks ports 25, 465 and 587 on Free web services. Choose a provider that supports STARTTLS on port 2525, or set the correct port on a compatible hosting plan. See [Render SMTP limits](https://render.com/articles/can-i-send-email-over-smtp-from-render).
 3. Configure the AWS bucket, region, access key ID and secret access key for durable production media. Keep the bucket private and grant the application permission to read, write and delete objects there. Set `AWS_S3_ENDPOINT_URL` if using an S3-compatible provider that requires a custom endpoint. Render's local filesystem is ephemeral unless you configure a persistent disk and point `MEDIA_ROOT` at it.
 4. For a custom domain, add it to `ALLOWED_HOSTS` and put the complete HTTPS origin in `CSRF_TRUSTED_ORIGINS`. The Blueprint generates `SECRET_KEY`. Keep it stable across deploys.
