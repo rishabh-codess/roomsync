@@ -1,0 +1,2 @@
+# RoomSync product requirements
+Adults in Delhi NCR can discover rooms or roommates, offer a vacancy, or look for a co-renter. A person can pursue multiple intentions. Measure the initial release by whether members can complete profiles, discover relevant results, publish rooms, and decide when to exchange contact information. Public pages disclose locality-level information only. Identity documents and paid integrations are outside the MVP.
