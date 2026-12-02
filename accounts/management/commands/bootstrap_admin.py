@@ -10,7 +10,18 @@ from django.db import IntegrityError, transaction
 class Command(BaseCommand):
     help = "Create the first administrator from temporary deployment environment variables."
 
+    def add_arguments(self, parser):
+        parser.add_argument("--optional", action="store_true", help="Warn about invalid setup values without failing the deploy.")
+
     def handle(self, *args, **options):
+        try:
+            self.create_admin()
+        except CommandError as exc:
+            if not options["optional"]:
+                raise
+            self.stderr.write(self.style.WARNING(f"Administrator setup skipped: {exc}"))
+
+    def create_admin(self):
         username = os.getenv("ROOMSYNC_ADMIN_USERNAME", "").strip()
         email = os.getenv("ROOMSYNC_ADMIN_EMAIL", "").strip().lower()
         password = os.getenv("ROOMSYNC_ADMIN_PASSWORD", "")
