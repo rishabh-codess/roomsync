@@ -1,0 +1,45 @@
+# RoomSync
+
+RoomSync helps adults in Delhi NCR find available rooms, meet potential roommates, and connect around shared housing preferences.
+
+## Run on Windows
+
+Run the commands in PowerShell from the RoomSync directory. Use the full path to your Python 3.13 executable if the Windows launcher points to the Microsoft Store.
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+Copy-Item .env.example .env
+.\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py runserver
+```
+
+Open http://127.0.0.1:8000. Development uses SQLite unless you set a PostgreSQL `DATABASE_URL` in `.env`. The migration installs the Delhi NCR locality and amenity catalogs. The site starts without sample accounts or listings. With default development settings, verification and password-reset links appear in the server console.
+
+To access Django Admin, run `manage.py createsuperuser` with the same Python executable, then visit `/staff/`.
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python.exe manage.py check
+.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
+.\.venv\Scripts\python.exe manage.py test
+```
+
+Set `DATABASE_URL` to a local PostgreSQL database to test the production database engine. Django creates and drops a separate test database. Use a local test role allowed to create databases.
+
+## Deploy to Render
+
+1. Push the repository to a Git provider and create a Render Blueprint from `render.yaml`. Supply an existing PostgreSQL URL through Render's environment settings.
+2. Configure SMTP using `EMAIL_HOST`, `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` and `DEFAULT_FROM_EMAIL`. Defaults assume port 587 with TLS. Set `EMAIL_PORT` and `EMAIL_USE_TLS` if required by your provider.
+3. Configure the AWS bucket, region, access key ID and secret access key for durable production media. Keep the bucket private and grant the application permission to read, write and delete objects there. Set `AWS_S3_ENDPOINT_URL` if using an S3-compatible provider that requires a custom endpoint. Render's local filesystem is ephemeral unless you configure a persistent disk and point `MEDIA_ROOT` at it.
+4. For a custom domain, add it to `ALLOWED_HOSTS` and put the complete HTTPS origin in `CSRF_TRUSTED_ORIGINS`. The Blueprint generates `SECRET_KEY`. Keep it stable across deploys.
+5. Back up the database before deploying changes. The provided Blueprint runs `collectstatic` and `migrate --noinput` during build. On paid Render web services, migrations can be moved to the pre-deploy command.
+6. After deployment, check `/healthz/`, create the first staff user and exercise email verification, photo upload, visibility, and password reset using the deployed services.
+
+## Operational scope
+
+Verification badges confirm email ownership. Staff can review verification requests without collecting identity documents. Matching examines data members supply about their housing and household preferences. Compatibility ranking evaluates up to 500 filtered profiles and the dashboard scores up to 300 recent candidates. Use Newest or Lowest budget to page through the full discovery catalog. Public descriptions and photos are member-authored. Staff should review reports promptly. The landing photograph is an illustration and does not represent a listing.
+
+[Product requirements](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Database schema](docs/DATABASE_SCHEMA.md) · [HTTP routes](docs/API_DOCUMENTATION.md) · [Roadmap](docs/DEVELOPMENT_ROADMAP.md)
+
