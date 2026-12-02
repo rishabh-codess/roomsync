@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}{% if people_mode %}Find a roommate{% else %}Find a room{% endif %} · RoomSync{% endblock %}
+{% block content %}<section class="shell section"><p class="eyebrow">Delhi NCR</p><h1>{% if people_mode %}Find a roommate{% else %}Find a room{% endif %}</h1>
+<div class="discovery"><aside class="card inset"><form method="get" class="fields">
+{{ form.location.as_field_group }}{{ form.budget.as_field_group }}{{ form.move_in.as_field_group }}{{ form.sort.as_field_group }}
+{% if people_mode %}<details><summary>Lifestyle and occupation</summary>{% for field in form %}{% if field.name != 'location' and field.name != 'budget' and field.name != 'move_in' and field.name != 'sort' %}{{ field.as_field_group }}{% endif %}{% endfor %}</details>{% endif %}
+<button>Apply filters</button><a href="{% if people_mode %}{% url 'people' %}{% else %}{% url 'rooms' %}{% endif %}">Clear filters</a></form></aside>
+<div>{% if ranked %}<p>Compatibility ranks up to 500 of the most recent profiles matching your filters. Choose Newest or Lowest budget to browse all results.</p>{% endif %}<p role="status">{{ page.paginator.count }} result{{ page.paginator.count|pluralize }}</p><div class="cards results">
+{% if people_mode %}{% for person in page %}{% include 'person_card.html' %}{% endfor %}{% else %}{% for room in page %}{% include 'room_card.html' %}{% endfor %}{% endif %}
+{% if not page.object_list %}<p class="empty">There are no results for these filters. Try a different location or a wider budget.</p>{% endif %}</div>
+{% if page.has_other_pages %}<nav class="pagination" aria-label="Results pages">
+{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Previous</a>{% endif %}
+<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}</nav>{% endif %}
+</div></div></section>{% endblock %}
+

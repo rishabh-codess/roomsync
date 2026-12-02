@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% load static %}
+{% block content %}
+<section class="hero"><div class="shell hero-grid"><div class="hero-copy">
+<p class="eyebrow">Shared living in Delhi NCR</p>
+<h1>Find your kind<br>of <em>home.</em></h1>
+<p>Discover a room that fits your budget and people who fit your everyday life.</p>
+<form class="searchbar" action="{% url 'rooms' %}" method="get">
+<label for="home-location">Where do you want to live?</label>
+<input id="home-location" name="location" maxlength="100" placeholder="Try Gurugram, Noida or Saket">
+<div class="row"><button>Find a room</button><button class="secondary" formaction="{% url 'people' %}">Find a roommate</button></div>
+</form></div>
+<div class="hero-image"><img src="{% static 'living-room.jpg' %}" width="1200" height="1400" alt="A sunlit living room with space to relax together"></div>
+</div></section>
+<section class="shell section"><div class="section-head"><div><p class="eyebrow">Explore Delhi NCR</p><h2>Featured rooms</h2></div><a class="secondary button" href="{% url 'rooms' %}">Browse all rooms</a></div>
+<div class="cards">{% for room in rooms %}{% include 'room_card.html' %}{% empty %}<p class="empty">There are no published rooms yet. <a href="{% url 'listing-new' %}">List an available room</a> to get started.</p>{% endfor %}</div></section>
+<section class="shell section"><div class="section-head"><h2>Meet potential roommates</h2><a class="button secondary" href="{% url 'people' %}">Browse profiles</a></div>
+<div class="cards">{% for person in people %}{% include 'person_card.html' %}{% empty %}<p class="empty">No profiles are visible yet. <a href="{% url 'onboarding' 1 %}">Set up your profile</a> to join discovery.</p>{% endfor %}</div></section>
+<section class="tint"><div class="shell section"><h2>How RoomSync works</h2><div class="cards">
+<article class="card inset"><h3>Set your preferences</h3><p>Pick your preferred area, budget, move-in date and the routines that matter to you.</p></article>
+<article class="card inset"><h3>Compare room and roommate options</h3><p>Filter rooms and see which shared habits contribute to a roommate match.</p></article>
+<article class="card inset"><h3>Connect when you’re ready</h3><p>Send a request and choose when to share your email after the request is accepted.</p></article></div></div></section>
+<section id="safety" class="shell section split"><h2>Stay in control of what you share</h2><div><p>Keep your contact details private until you choose to share them. Profiles with confirmed emails display an email verification label. You can report a safety concern or block another member.</p><p>When viewing a room, agree on a public meeting place first and confirm the terms before sending a deposit.</p></div></section>
+<section id="faq" class="shell section split"><h2>Frequently asked questions</h2><div><details><summary>Which areas does RoomSync cover?</summary><p>RoomSync starts in Delhi NCR, including New Delhi, Gurugram, Noida, Ghaziabad and Faridabad.</p></details><details><summary>Can I look for a roommate and a room at the same time?</summary><p>Yes. Select all the housing intentions that apply during profile setup.</p></details><details><summary>What goes into a compatibility score?</summary><p>RoomSync compares available answers about budget, location, move-in timing, room preferences and everyday habits.</p></details></div></section>
+{% endblock %}
+

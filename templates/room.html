@@ -1,0 +1,25 @@
+{% extends 'base.html' %}{% load room_media %}
+{% block title %}{{ room.title }} · RoomSync{% endblock %}
+{% block content %}<section class="shell section"><a href="{% url 'rooms' %}">All rooms</a>
+<p class="eyebrow">{{ room.location }}</p><h1>{{ room.title }}</h1>
+<div class="gallery">{% for photo in room.images.all %}<img src="{{ photo.image|protected_image }}" alt="Photo {{ forloop.counter }} of {{ room.title }}">{% endfor %}</div>
+<div class="split"><div><h2>About this room</h2>{{ room.description|linebreaks }}
+<h3>Amenities</h3><ul>{% for amenity in room.amenities.all %}<li>{{ amenity }}</li>{% empty %}<li>No amenities listed yet.</li>{% endfor %}</ul>
+{% if room.house_rules %}<h3>House rules</h3>{{ room.house_rules|linebreaks }}{% endif %}</div>
+<aside class="card inset"><h2>₹{{ room.rent }} <small>/ month</small></h2>
+<dl class="facts"><dt>Deposit</dt><dd>₹{{ room.deposit }}</dd><dt>Type</dt><dd>{{ room.get_room_type_display }}</dd>
+<dt>Furnishing</dt><dd>{{ room.get_furnishing_display }}</dd><dt>Occupancy</dt><dd>{{ room.get_occupancy_display }}</dd><dt>Available from</dt><dd>{{ room.available_from }}</dd></dl>
+{% if user == room.owner %}<p>{{ room.get_status_display }}</p><div class="row"><a class="button secondary" href="{% url 'listing-edit' room.pk %}">Edit</a>
+{% if room.status == 'draft' %}<form method="post" action="{% url 'listing-action' room.pk 'publish' %}">{% csrf_token %}<button>Publish</button></form>
+{% else %}<form method="post" action="{% url 'listing-action' room.pk 'unpublish' %}">{% csrf_token %}<button class="secondary">Unpublish</button></form>{% endif %}
+<form method="post" action="{% url 'listing-action' room.pk 'delete' %}" data-confirm="Permanently delete this listing?">{% csrf_token %}<button class="text-button">Delete</button></form></div>
+{% elif user.is_authenticated %}<div class="row"><form method="post" action="{% url 'connect' 'room' room.pk %}">{% csrf_token %}<button>Connect with host</button></form>
+<form method="post" action="{% url 'save-item' 'room' room.pk %}">{% csrf_token %}<input type="hidden" name="saved" value="{% if saved %}no{% else %}yes{% endif %}">
+<button class="secondary">{% if saved %}Remove saved room{% else %}Save room{% endif %}</button></form>
+<a href="{% url 'report' 'room' room.pk %}">Report room</a>
+<form method="post" action="{% url 'block' room.owner_id %}" data-confirm="Block this host?">{% csrf_token %}<button class="text-button">Block host</button></form></div>
+{% else %}<a class="button" href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in to connect</a>{% endif %}</aside></div>
+</section>{% endblock %}
+
+
+

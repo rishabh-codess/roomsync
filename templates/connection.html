@@ -1,0 +1,12 @@
+<article class="card inset connection">
+<h3>{{ other.profile.name|default:other.username }}</h3><p>{{ item.get_status_display }}</p>
+{% if item.status == 'pending' %}<div class="row">
+{% if incoming %}<form method="post" action="{% url 'connection-action' item.pk 'accept' %}">{% csrf_token %}<button>Accept</button></form>
+<form method="post" action="{% url 'connection-action' item.pk 'reject' %}">{% csrf_token %}<button class="secondary">Reject</button></form>
+{% else %}<form method="post" action="{% url 'connection-action' item.pk 'withdraw' %}">{% csrf_token %}<button class="secondary">Withdraw</button></form>{% endif %}</div>
+{% elif item.status == 'accepted' %}
+{% if incoming and item.sender_shares or not incoming and item.recipient_shares %}<p>Email <a href="mailto:{{ other.email }}">{{ other.email }}</a></p>{% endif %}
+{% if incoming and item.recipient_shares or not incoming and item.sender_shares %}
+<form method="post" action="{% url 'connection-action' item.pk 'revoke' %}">{% csrf_token %}<button class="secondary">Stop sharing my email</button></form>
+{% else %}<form method="post" action="{% url 'connection-action' item.pk 'share' %}">{% csrf_token %}<button class="secondary">Share my email</button></form>{% endif %}
+{% endif %}</article>

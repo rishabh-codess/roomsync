@@ -1,0 +1,8 @@
+{% load room_media %}<article class="card inset person-card">
+{% if person.photo %}<img class="avatar" src="{{ person.photo|protected_image }}" loading="lazy" alt="">{% else %}<span class="avatar fallback" aria-hidden="true">{{ person.name|slice:":1" }}</span>{% endif %}
+<div><h3><a href="{% url 'person' person.pk %}">{{ person.name }}</a></h3>
+<p>{{ person.occupation }} · {{ person.housing.location }}</p>
+{% if person.match and person.match.score != None %}<p class="match">{{ person.match.score }}% compatibility</p>{% endif %}
+<p>₹{{ person.housing.budget }} / month</p></div></article>
+
+

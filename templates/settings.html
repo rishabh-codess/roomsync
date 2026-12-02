@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Account settings · RoomSync{% endblock %}
+{% block content %}<section class="shell section narrow"><h1>Account settings</h1>
+<div class="card inset"><h2>Email verification</h2><p>{{ user.email }}</p>
+{% if user.email_verified_at %}<p>Email verified.</p>{% else %}<form method="post" action="{% url 'resend' %}">{% csrf_token %}<button>Resend verification link</button></form>{% endif %}
+<form method="post" action="{% url 'request-review' %}">{% csrf_token %}<button class="secondary">Request staff review</button></form>
+<a href="{% url 'password_reset' %}">Reset password</a></div>
+<div class="card inset"><h2>Profile visibility</h2>{% if profile.onboarded %}<form method="post" action="{% url 'privacy' %}">{% csrf_token %}
+<label><input type="checkbox" name="visible" value="yes" {% if profile.discoverable %}checked{% endif %}> Show my profile in discovery</label><button>Save visibility</button></form>
+{% else %}<a href="{% url 'onboarding' 1 %}">Complete profile</a>{% endif %}</div>
+<div class="card inset"><h2>Blocked users</h2>{% for block in user.blocks.all %}<form method="post" class="row" action="{% url 'unblock' block.blocked_id %}">{% csrf_token %}<span>{{ block.blocked.profile.name|default:block.blocked.username }}</span><button class="secondary">Unblock</button></form>{% empty %}<p>No blocked users.</p>{% endfor %}</div>
+<div class="card inset"><h2>Delete account</h2><form method="post" action="{% url 'delete-account' %}" data-confirm="Permanently delete your RoomSync account?">{% csrf_token %}
+<label for="delete-password">Current password</label><input id="delete-password" type="password" name="password" autocomplete="current-password" required><button class="danger">Delete my account</button></form></div>
+</section>{% endblock %}

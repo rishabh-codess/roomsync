@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% load room_media %}
+{% block title %}{{ title }} · RoomSync{% endblock %}
+{% block content %}<section class="shell section narrow">{% if step %}<nav aria-label="Onboarding progress" class="row">
+{% if step > 1 %}<a href="{% url 'onboarding' 1 %}">About you</a>{% endif %}
+{% if step > 2 %}<a href="{% url 'onboarding' 2 %}">Housing</a>{% endif %}
+<span>Step {{ step }} of 3</span></nav>{% endif %}
+<h1>{{ title }}</h1><form method="post" enctype="multipart/form-data" class="card inset fields" data-loading>
+{% csrf_token %}{{ form.as_p }}<div class="previews" aria-live="polite"></div><button>{{ submit }}</button></form>
+{% if room.images.exists %}<h2>Current photos</h2><div class="cards">{% for image in room.images.all %}<article class="card inset">
+<img src="{{ image.image|protected_image }}" alt="Listing photo"><form method="post" action="{% url 'listing-action' room.pk 'remove-photo' %}" data-confirm="Remove this photo?">{% csrf_token %}<input type="hidden" name="photo" value="{{ image.pk }}"><button class="secondary">Remove photo</button></form>
+</article>{% endfor %}</div>{% endif %}</section>{% endblock %}
+

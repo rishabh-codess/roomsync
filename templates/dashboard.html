@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · RoomSync{% endblock %}
+{% block content %}<section class="shell section">
+<div class="section-head"><div><p class="eyebrow">Your RoomSync</p><h1>{% if profile %}Hi, {{ profile.name }}{% else %}Your dashboard{% endif %}</h1></div><a class="button secondary" href="{% url 'settings' %}">Account settings</a></div>
+<div class="card inset"><label for="completion">Profile completion · {{ completion }}%</label><progress id="completion" value="{{ completion }}" max="100">{{ completion }}%</progress><a href="{% url 'onboarding' 1 %}">{% if profile.onboarded %}Edit profile{% else %}Complete profile{% endif %}</a></div>
+<div class="section"><div class="section-head"><h2>Your listings</h2><a class="button" href="{% url 'listing-new' %}">List a room</a></div>
+<ul class="plain">{% for room in listings %}<li>
+{% if room.status != 'removed' %}<a href="{% url 'room' room.pk %}">{{ room.title }}</a>{% else %}{{ room.title }}{% endif %} · {{ room.get_status_display }}</li>{% empty %}<li>No listings yet.</li>{% endfor %}</ul></div>
+<div class="split"><section><h2>Sent requests</h2>{% for item in sent %}{% include 'connection.html' with other=item.recipient incoming=False %}{% empty %}<p>No sent requests.</p>{% endfor %}</section>
+<section><h2>Received requests</h2>{% for item in received %}{% include 'connection.html' with other=item.sender incoming=True %}{% empty %}<p>No received requests.</p>{% endfor %}</section></div>
+<section class="section"><h2>Notifications</h2>{% if notifications %}<form method="post" action="{% url 'notifications-read' %}">{% csrf_token %}<button class="secondary">Mark all as read</button></form>{% endif %}
+<ul class="plain">{% for note in notifications %}<li>{{ note.message }} <small>{{ note.created_at|date:"j M, H:i" }}{% if not note.read %} · Unread{% endif %}</small></li>{% empty %}<li>No notifications yet.</li>{% endfor %}</ul></section>
+<section class="split"><div><h2>Saved roommates</h2><ul class="plain">{% for person in saved_people %}<li><a href="{% url 'person' person.pk %}">{{ person.name }}</a></li>{% empty %}<li>No saved profiles.</li>{% endfor %}</ul></div>
+<div><h2>Saved rooms</h2><ul class="plain">{% for room in saved_rooms %}<li><a href="{% url 'room' room.pk %}">{{ room.title }}</a></li>{% empty %}<li>No saved rooms.</li>{% endfor %}</ul></div></section>
+<section class="section"><h2>Recommended roommates</h2><div class="cards">{% for person in people %}{% include 'person_card.html' %}{% empty %}<p class="empty">Complete your profile to get tailored roommate recommendations when other profiles are available.</p>{% endfor %}</div></section>
+<section><h2>Recommended rooms</h2><div class="cards">{% for room in rooms %}{% include 'room_card.html' %}{% empty %}<p class="empty">No rooms match your current preferences.</p>{% endfor %}</div></section>
+</section>{% endblock %}

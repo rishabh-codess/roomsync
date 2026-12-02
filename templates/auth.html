@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} · RoomSync{% endblock %}
+{% block content %}<section class="shell section narrow"><h1>{{ title }}</h1>
+{% if request.resolver_match.url_name == 'password_reset_done' %}<p>If an active account matches the email you entered, you’ll receive a reset link.</p>
+{% elif request.resolver_match.url_name == 'password_reset_complete' %}<a class="button" href="{% url 'login' %}">Log in</a>
+{% elif request.resolver_match.url_name == 'password_reset_confirm' and not validlink %}<p>The reset link has expired or already been used.</p><a href="{% url 'password_reset' %}">Request a new link</a>
+{% else %}<form method="post" class="card inset fields" data-loading>{% csrf_token %}{{ form.as_p }}
+{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+<button>{% if request.resolver_match.url_name == 'login' %}Log in{% elif request.resolver_match.url_name == 'password_reset' %}Send reset link{% else %}Update password{% endif %}</button>
+</form>{% endif %}
+{% if request.resolver_match.url_name == 'login' %}<div class="row"><a href="{% url 'password_reset' %}">Forgot password?</a><a href="{% url 'register' %}">Create an account</a></div>{% endif %}
+</section>{% endblock %}

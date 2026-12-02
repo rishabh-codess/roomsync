@@ -1,0 +1,23 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Find a room and people to share it with in Delhi NCR.">
+<title>{% block title %}RoomSync · Find your kind of home{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'roomsync.css' %}"><script src="{% static 'roomsync.js' %}" defer></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="shell navigation">
+<a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true"></span>RoomSync</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+<nav id="main-nav" aria-label="Main navigation">
+<a href="{% url 'rooms' %}">Find a room</a><a href="{% url 'people' %}">Find a roommate</a>
+{% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Dashboard</a><a href="{% url 'listing-new' %}" class="button small">List a room</a>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button">Log out</button></form>
+{% else %}<a href="{% url 'login' %}">Log in</a><a class="button small" href="{% url 'register' %}">Get started</a>{% endif %}
+</nav></div></header>
+<main id="main">
+{% if messages %}<div class="shell alerts" aria-live="polite">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer><div class="shell foot"><div><a class="brand" href="{% url 'home' %}"><span class="brand-mark" aria-hidden="true"></span>RoomSync</a><p>Shared living in Delhi NCR.</p></div><nav aria-label="Footer"><a href="{% url 'rooms' %}">Browse rooms</a><a href="{% url 'people' %}">Browse roommates</a><a href="{% url 'home' %}#safety">Safety</a><a href="{% url 'home' %}#faq">FAQs</a></nav></div></footer>
+</body></html>
