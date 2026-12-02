@@ -176,6 +176,21 @@ class Workflows(TestCase):
         self.assertEqual(self.client.get(reverse("health")).json(), {"status": "ok"})
         self.assertContains(self.client.get(reverse("home")), "Find your kind")
 
+    def test_https_login_form_reaches_dashboard_with_csrf_enabled(self):
+        client = Client(enforce_csrf_checks=True)
+        login_url = reverse("login")
+        page = client.get(login_url, secure=True)
+        self.assertEqual(page["Referrer-Policy"], "same-origin")
+        credentials = {
+            "username": self.alex.username,
+            "password": "Longer!Password78",
+            "csrfmiddlewaretoken": client.cookies["csrftoken"].value,
+        }
+        response = client.post(
+            login_url, credentials, secure=True, HTTP_REFERER=f"https://testserver{login_url}",
+        )
+        self.assertRedirects(response, reverse("dashboard"))
+
 
 class MatchingTests(TestCase):
     def setUp(self):
