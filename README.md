@@ -37,6 +37,10 @@ Set `DATABASE_URL` to a local PostgreSQL database to test the production databas
 5. Back up the database before deploying changes. The provided Blueprint runs `collectstatic` and `migrate --noinput` during build. On paid Render web services, migrations can be moved to the pre-deploy command.
 6. After deployment, check `/healthz/`, create the first staff user and exercise email verification, photo upload, visibility, and password reset using the deployed services.
 
+### Create the first Render administrator
+
+In the Render service's Environment page, add `ROOMSYNC_ADMIN_USERNAME`, `ROOMSYNC_ADMIN_EMAIL`, and `ROOMSYNC_ADMIN_PASSWORD`. Choose an unused username and email address and a strong, unique password. Use **Save, rebuild, and deploy**. The build creates the first superuser and leaves existing accounts untouched. After the build succeeds, sign in at `/staff/login/` and remove the three setup variables from Render. The account and its hashed password remain in PostgreSQL. Public registration creates ordinary member accounts.
+
 ## Operational scope
 
 Verification badges confirm email ownership. Staff can review verification requests without collecting identity documents. Matching examines data members supply about their housing and household preferences. Compatibility ranking evaluates up to 500 filtered profiles and the dashboard scores up to 300 recent candidates. Use Newest or Lowest budget to page through the full discovery catalog. Public descriptions and photos are member-authored. Staff should review reports promptly. The landing photograph is an illustration and does not represent a listing.

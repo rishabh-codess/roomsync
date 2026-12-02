@@ -1,6 +1,7 @@
 from datetime import date, timedelta
 from io import BytesIO, StringIO
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 from django.contrib.auth import get_user_model
 from django.core import mail, signing
@@ -176,6 +177,25 @@ class Workflows(TestCase):
     def test_health_and_home(self):
         self.assertEqual(self.client.get(reverse("health")).json(), {"status": "ok"})
         self.assertContains(self.client.get(reverse("home")), "Find your kind")
+
+    def test_bootstrap_creates_a_separate_staff_login_once(self):
+        config = {
+            "ROOMSYNC_ADMIN_USERNAME": "fictional_admin",
+            "ROOMSYNC_ADMIN_EMAIL": "admin@example.test",
+            "ROOMSYNC_ADMIN_PASSWORD": "Unique-Metal-Peach-Falcon-45!",
+        }
+        with patch.dict("os.environ", config):
+            call_command("bootstrap_admin", stdout=StringIO())
+            call_command("bootstrap_admin", stdout=StringIO())
+        self.assertEqual(User.objects.filter(is_superuser=True).count(), 1)
+        self.client.force_login(self.alex)
+        admin_index = reverse("admin:index")
+        self.assertRedirects(self.client.get(admin_index), f"/staff/login/?next={admin_index}")
+        self.client.logout()
+        response = self.client.post("/staff/login/?next=/staff/", {
+            "username": config["ROOMSYNC_ADMIN_USERNAME"], "password": config["ROOMSYNC_ADMIN_PASSWORD"],
+        })
+        self.assertRedirects(response, admin_index)
 
     def test_demo_catalog_can_be_seeded_twice_and_filtered(self):
         for _ in range(2):
