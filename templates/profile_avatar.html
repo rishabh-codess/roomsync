@@ -1,0 +1,13 @@
+{% load room_media %}
+<div class="profile-portrait{% if portrait_class %} {{ portrait_class }}{% endif %}">
+  {% if person.photo %}
+    <img src="{{ person.photo|protected_image }}" alt="" loading="lazy">
+  {% else %}
+    <div class="portrait-art portrait-{{ person.avatar_style|default:'neutral' }}" role="img"
+         aria-label="{{ person.get_avatar_style_display|default:'Neutral' }} avatar">
+      <span class="portrait-body" aria-hidden="true"></span>
+      <span class="portrait-hair" aria-hidden="true"></span>
+      <span class="portrait-face" aria-hidden="true"></span>
+    </div>
+  {% endif %}
+</div>

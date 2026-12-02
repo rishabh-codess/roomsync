@@ -33,6 +33,10 @@ PAYING_GUEST_SAMPLES = (
     ("Noida", "Sector 18", "Furnished paying guest room near Sector 18", 13500, 15),
 )
 
+DEMO_AVATARS = (
+    "female", "male", "female", "male", "female", "male",
+    "female", "male", "female", "male", "female", "male",
+)
 
 class Command(BaseCommand):
     help = "Add clearly labeled fictional rooms and roommate profiles for testing discovery."
@@ -60,11 +64,13 @@ class Command(BaseCommand):
             shared = index in {5, 10}
             room_type = "shared" if shared else "private"
             occupancy = "two" if shared else "one"
+            avatar_style = DEMO_AVATARS[index - 1]
             profile, _ = Profile.objects.get_or_create(user=user, defaults={
                 "name": name, "age": 23 + index % 9, "occupation": occupation, "current_city": city,
                 "introduction": f"Fictional {occupation.lower()} looking for a home around {area}.",
-                "discoverable": True, "onboarded": True,
+                "discoverable": True, "onboarded": True, "avatar_style": avatar_style,
             })
+            Profile.objects.filter(pk=profile.pk, avatar_style=Profile.Avatar.NEUTRAL).update(avatar_style=avatar_style)
             HousingPreference.objects.get_or_create(profile=profile, defaults={
                 "location": location, "budget": budget, "move_in": available,
                 "room_type": room_type, "occupancy": occupancy,

@@ -89,7 +89,7 @@ class Workflows(TestCase):
         data = {"name": "Fictional Person", "age": 17, "occupation": "Writer", "current_city": "Noida",
                 "introduction": "A fictional test profile."}
         self.assertContains(self.client.post(reverse("onboarding", args=[1]), data), "greater than or equal")
-        data.update(age=24, photo=self.photo())
+        data.update(age=24, photo=self.photo(), avatar_style="female")
         self.assertRedirects(self.client.post(reverse("onboarding", args=[1]), data), reverse("onboarding", args=[2]))
         self.assertRedirects(self.client.post(reverse("onboarding", args=[2]), {
             "location": self.location.pk, "budget": 12000, "intentions": ["room", "co-rent"],
@@ -97,6 +97,7 @@ class Workflows(TestCase):
         self.assertRedirects(self.client.post(reverse("onboarding", args=[3]), {"sleep": "Night owl"}), reverse("dashboard"))
         profile = Profile.objects.get(user=user)
         self.assertTrue(profile.onboarded)
+        self.assertEqual(profile.avatar_style, Profile.Avatar.FEMALE)
         self.assertEqual(profile.housing.intentions, ["room", "co-rent"])
         user.email_verified_at = timezone.now()
         user.save()
@@ -224,6 +225,7 @@ class Workflows(TestCase):
         self.assertFalse(demo.user.has_usable_password())
         response = self.client.get(reverse("person", args=[demo.pk]))
         self.assertContains(response, "Fictional person")
+        self.assertContains(response, 'aria-label="Female avatar"')
         self.assertNotContains(response, "Email verified")
         self.client.force_login(self.alex)
         self.assertEqual(self.client.post(reverse("connect", args=["profile", demo.pk])).status_code, 403)

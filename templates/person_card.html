@@ -1,5 +1,5 @@
-{% load room_media %}<article class="card inset person-card">
-{% if person.photo %}<img class="avatar" src="{{ person.photo|protected_image }}" loading="lazy" alt="">{% else %}<span class="avatar fallback" aria-hidden="true">{{ person.name|slice:":1" }}</span>{% endif %}
+<article class="card inset person-card">
+{% include 'profile_avatar.html' with portrait_class='avatar' %}
 <div><h3><a href="{% url 'person' person.pk %}">{{ person.name }}</a></h3>
 {% if person.user.is_demo %}<p class="eyebrow">Demo profile</p>{% endif %}
 <p>{{ person.occupation }} · {{ person.housing.location }}</p>

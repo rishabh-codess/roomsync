@@ -5,6 +5,11 @@ from core.models import Timestamped
 
 
 class Profile(Timestamped):
+    class Avatar(models.TextChoices):
+        NEUTRAL = "neutral", "Neutral"
+        MALE = "male", "Male"
+        FEMALE = "female", "Female"
+
     user = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     name = models.CharField(max_length=80)
     age = models.PositiveSmallIntegerField(validators=[MinValueValidator(18), MaxValueValidator(120)])
@@ -12,6 +17,7 @@ class Profile(Timestamped):
     current_city = models.CharField(max_length=80)
     introduction = models.TextField(max_length=650)
     photo = models.ImageField(upload_to="profiles/", blank=True)
+    avatar_style = models.CharField(max_length=7, choices=Avatar, default=Avatar.NEUTRAL, blank=True)
     discoverable = models.BooleanField(default=False, db_index=True)
     onboarded = models.BooleanField(default=False)
 

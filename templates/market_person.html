@@ -1,10 +1,6 @@
-{% load room_media %}
 <article class="market-card card">
   <div class="market-card-main">
-    <div class="market-visual market-avatar">
-      {% if person.photo %}<img src="{{ person.photo|protected_image }}" alt="" loading="lazy">
-      {% else %}<span aria-hidden="true">{{ person.name|slice:":1" }}</span>{% endif %}
-    </div>
+    {% include 'profile_avatar.html' with portrait_class='market-visual market-avatar' %}
     <div class="market-card-body">
       <p class="market-type">Roommate{% if person.user.is_demo %} · Demo profile{% endif %}</p>
       <h2><a href="{% url 'person' person.pk %}">{{ person.name }}</a></h2>

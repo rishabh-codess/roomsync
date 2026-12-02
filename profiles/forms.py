@@ -11,7 +11,12 @@ class ProfileForm(forms.ModelForm):
 
     class Meta:
         model = Profile
-        fields = ["name", "age", "occupation", "current_city", "photo", "introduction"]
+        fields = ["name", "age", "occupation", "current_city", "photo", "avatar_style", "introduction"]
+        labels = {"avatar_style": "Default avatar"}
+        help_texts = {"avatar_style": "Choose how your profile appears when you haven’t uploaded a photo."}
+
+    def clean_avatar_style(self):
+        return self.cleaned_data["avatar_style"] or Profile.Avatar.NEUTRAL
 
     def clean_photo(self):
         photo = self.cleaned_data["photo"]
