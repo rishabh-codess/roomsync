@@ -14,7 +14,7 @@ Copy-Item .env.example .env
 .\.venv\Scripts\python.exe manage.py runserver
 ```
 
-Open http://127.0.0.1:8000. Development uses SQLite unless you set a PostgreSQL `DATABASE_URL` in `.env`. The migration installs the Delhi NCR locality and amenity catalogs. The site starts without sample accounts or listings. With default development settings, verification and password-reset links appear in the server console.
+Open http://127.0.0.1:8000. Development uses SQLite unless you set a PostgreSQL `DATABASE_URL` in `.env`. The migration installs the Delhi NCR locality and amenity catalogs. Run `manage.py seed_demo_catalog` to add fictional listings and profiles. The Render preview runs that command automatically, and the discovery filters let visitors choose live or demo results. With default development settings, verification and password-reset links appear in the server console.
 
 To access Django Admin, run `manage.py createsuperuser` with the same Python executable, then visit `/staff/`.
 

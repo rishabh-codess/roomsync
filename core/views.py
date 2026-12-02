@@ -19,6 +19,9 @@ class SearchForm(forms.Form):
     budget = forms.IntegerField(label="Maximum monthly budget (₹)", required=False, min_value=1, max_value=10000000)
     move_in = forms.DateField(label="Available by", required=False, widget=forms.DateInput(attrs={"type": "date"}))
     sort = forms.ChoiceField(required=False, choices=[("", "Recommended"), ("new", "Newest"), ("price", "Lowest budget")])
+    catalog = forms.ChoiceField(required=False, label="Results to show", choices=[
+        ("", "Live and demo"), ("live", "Live only"), ("demo", "Demo only"),
+    ])
 
     def __init__(self, *args, people=False, **kwargs):
         super().__init__(*args, **kwargs)
@@ -57,6 +60,9 @@ def discover(request, people=False):
     else:
         queryset = location_filter(rooms_for(request.user), params.get("location"), "location")
         cost, available = "rent", "available_from"
+    if params.get("catalog"):
+        account_field = "user__is_demo" if people else "owner__is_demo"
+        queryset = queryset.filter(**{account_field: params["catalog"] == "demo"})
     if params.get("budget"):
         queryset = queryset.filter(**{f"{cost}__lte": params["budget"]})
     if params.get("move_in"):

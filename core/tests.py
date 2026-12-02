@@ -1,10 +1,11 @@
-from datetime import date
-from io import BytesIO
+from datetime import date, timedelta
+from io import BytesIO, StringIO
 from tempfile import TemporaryDirectory
 
 from django.contrib.auth import get_user_model
 from django.core import mail, signing
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
 from django.db import IntegrityError, transaction
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
@@ -175,6 +176,28 @@ class Workflows(TestCase):
     def test_health_and_home(self):
         self.assertEqual(self.client.get(reverse("health")).json(), {"status": "ok"})
         self.assertContains(self.client.get(reverse("home")), "Find your kind")
+
+    def test_demo_catalog_can_be_seeded_twice_and_filtered(self):
+        for _ in range(2):
+            call_command("seed_demo_catalog", stdout=StringIO())
+        self.assertEqual(RoomListing.objects.filter(owner__is_demo=True).count(), 12)
+        self.assertEqual(Profile.objects.filter(user__is_demo=True).count(), 12)
+        query = {"location": "Saket", "budget": 20000, "move_in": timezone.localdate() + timedelta(days=16)}
+        room_results = self.client.get(reverse("rooms"), query)
+        self.assertContains(room_results, "Quiet private room near Saket Metro")
+        self.assertContains(room_results, "Furnished room with a balcony")
+        self.assertNotContains(room_results, "Large room in a two-bedroom flat")
+        self.assertNotContains(self.client.get(reverse("rooms"), {**query, "catalog": "live"}), "Fictional listing")
+        people_results = self.client.get(reverse("people"), {**query, "catalog": "demo", "sleep": "Early riser"})
+        self.assertContains(people_results, "Anaya Mehta")
+        self.assertNotContains(people_results, "Kunal Arora")
+        demo = Profile.objects.get(name="Anaya Mehta")
+        self.assertFalse(demo.user.has_usable_password())
+        response = self.client.get(reverse("person", args=[demo.pk]))
+        self.assertContains(response, "Fictional person")
+        self.assertNotContains(response, "Email verified")
+        self.client.force_login(self.alex)
+        self.assertEqual(self.client.post(reverse("connect", args=["profile", demo.pk])).status_code, 403)
 
     def test_https_login_form_reaches_dashboard_with_csrf_enabled(self):
         client = Client(enforce_csrf_checks=True)

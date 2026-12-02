@@ -3,9 +3,11 @@
 {% block content %}<section class="shell section narrow"><a href="{% url 'people' %}">All roommates</a>
 <div class="card inset profile-header">
 {% if person.photo %}<img src="{{ person.photo|protected_image }}" class="avatar" alt="">{% endif %}
-<h1>{{ person.name }}</h1><p>{{ person.occupation }} · {{ person.current_city }}</p><p class="match">Email verified</p>
+<h1>{{ person.name }}</h1><p>{{ person.occupation }} · {{ person.current_city }}</p>
+{% if person.user.is_demo %}<p class="match">Demo profile · Fictional person</p>{% elif person.user.email_verified_at %}<p class="match">Email verified</p>{% endif %}
 <p>{{ person.introduction|linebreaksbr }}</p>
-{% if user.is_authenticated and user != person.user %}<div class="row">
+{% if person.user.is_demo %}<p>Use this profile to try search and compatibility filters.</p>
+{% elif user.is_authenticated and user != person.user %}<div class="row">
 <form method="post" action="{% url 'connect' 'profile' person.pk %}">{% csrf_token %}<button>Send connection request</button></form>
 <form method="post" action="{% url 'save-item' 'profile' person.pk %}">{% csrf_token %}
 <input type="hidden" name="saved" value="{% if saved %}no{% else %}yes{% endif %}"><button class="secondary">{% if saved %}Remove saved profile{% else %}Save profile{% endif %}</button></form></div>
@@ -16,7 +18,7 @@
 {% if match and match.score != None %}<div class="card inset"><h2>{{ match.score }}% compatibility</h2>
 <dl class="facts">{% for label, score in match.breakdown.items %}<dt>{{ label }}</dt><dd>{{ score }}%</dd>{% endfor %}</dl>
 {% for reason in match.explanations %}<p>{{ reason }}</p>{% endfor %}</div>{% endif %}
-{% if user.is_authenticated and user != person.user %}<div class="row"><a href="{% url 'report' 'profile' person.pk %}">Report profile</a>
+{% if user.is_authenticated and user != person.user and not person.user.is_demo %}<div class="row"><a href="{% url 'report' 'profile' person.pk %}">Report profile</a>
 <form method="post" action="{% url 'block' person.user_id %}" data-confirm="Block this user?">{% csrf_token %}<button class="text-button">Block user</button></form></div>{% endif %}
 </section>{% endblock %}
 

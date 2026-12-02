@@ -13,14 +13,18 @@ def blocked_ids(user):
 
 
 def people_for(user):
-    profiles = Profile.objects.filter(discoverable=True, onboarded=True, user__is_active=True,
-                                      user__email_verified_at__isnull=False)
+    profiles = Profile.objects.filter(
+        Q(user__email_verified_at__isnull=False) | Q(user__is_demo=True),
+        discoverable=True, onboarded=True, user__is_active=True,
+    )
     return profiles.exclude(user_id__in=blocked_ids(user)).select_related("user", "housing__location", "lifestyle")
 
 
 def rooms_for(user):
-    return RoomListing.objects.filter(status=RoomListing.Status.PUBLISHED, owner__is_active=True,
-                                      owner__email_verified_at__isnull=False).exclude(
+    return RoomListing.objects.filter(
+        Q(owner__email_verified_at__isnull=False) | Q(owner__is_demo=True),
+        status=RoomListing.Status.PUBLISHED, owner__is_active=True,
+    ).exclude(
         owner_id__in=blocked_ids(user)
     ).select_related("location", "owner").prefetch_related(Prefetch("images", queryset=ListingImage.objects.all()))
 

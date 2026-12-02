@@ -57,6 +57,8 @@ def connect(request, pk, source):
         destination = "room"
     else:
         return HttpResponseForbidden("Unknown connection source.")
+    if target.is_demo:
+        return HttpResponseForbidden("Demo profiles and listings cannot receive connections.")
     low, high = lock_pair(request.user.pk, target.pk)
     if target.pk in blocked_ids(request.user):
         return HttpResponseForbidden("This connection is unavailable.")
