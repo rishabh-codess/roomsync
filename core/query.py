@@ -31,6 +31,8 @@ def rooms_for(user):
 
 def location_filter(queryset, term, field):
     if term:
+        if term.lower().endswith(", india"):
+            term = term.rsplit(",", 1)[0].strip()
         return queryset.filter(Q(**{f"{field}__city__icontains": term}) |
                                Q(**{f"{field}__locality__icontains": term}))
     return queryset

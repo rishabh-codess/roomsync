@@ -1,13 +1,13 @@
 {% extends 'base.html' %}{% load room_media %}
 {% block title %}{{ room.title }} · RoomSync{% endblock %}
-{% block content %}<section class="shell section"><a href="{% url 'rooms' %}">All rooms</a>
+{% block content %}<section class="shell section"><a href="{% if room.room_type == 'pg' %}{% url 'pg' %}{% else %}{% url 'rooms' %}{% endif %}">Back to listings</a>
 <p class="eyebrow">{{ room.location }}</p><h1>{{ room.title }}</h1>
 {% if room.owner.is_demo %}<p class="match">Demo listing · Fictional room</p>{% endif %}
 <div class="gallery">{% for photo in room.images.all %}<img src="{{ photo.image|protected_image }}" alt="Photo {{ forloop.counter }} of {{ room.title }}">{% endfor %}</div>
 <div class="split"><div><h2>About this room</h2>{{ room.description|linebreaks }}
 <h3>Amenities</h3><ul>{% for amenity in room.amenities.all %}<li>{{ amenity }}</li>{% empty %}<li>No amenities listed yet.</li>{% endfor %}</ul>
 {% if room.house_rules %}<h3>House rules</h3>{{ room.house_rules|linebreaks }}{% endif %}</div>
-<aside class="card inset"><h2>₹{{ room.rent }} <small>/ month</small></h2>
+<aside id="connection" class="card inset"><h2>₹{{ room.rent }} <small>/ month</small></h2>
 <dl class="facts"><dt>Deposit</dt><dd>₹{{ room.deposit }}</dd><dt>Type</dt><dd>{{ room.get_room_type_display }}</dd>
 <dt>Furnishing</dt><dd>{{ room.get_furnishing_display }}</dd><dt>Occupancy</dt><dd>{{ room.get_occupancy_display }}</dd><dt>Available from</dt><dd>{{ room.available_from }}</dd></dl>
 {% if room.owner.is_demo %}<p>Use this room to try search and filters.</p>

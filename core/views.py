@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
 from django.db import DatabaseError, connection
-from django.db.models import Q
+from django.db.models import F, Q, Value
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_GET, require_POST
@@ -43,13 +43,9 @@ def home(request):
     })
 
 
-def discover(request, people=False):
-    form = SearchForm(request.GET, people=people)
-    form.is_valid()
-    params = form.cleaned_data
-    current = viewer_profile(request.user)
+def filtered_results(user, params, *, people=False, paying_guest=None):
     if people:
-        queryset = location_filter(people_for(request.user).exclude(user_id=request.user.pk),
+        queryset = location_filter(people_for(user).exclude(user_id=user.pk),
                                    params.get("location"), "housing__location")
         if params.get("occupation"):
             queryset = queryset.filter(occupation__icontains=params["occupation"])
@@ -58,7 +54,11 @@ def discover(request, people=False):
                 queryset = queryset.filter(**{f"lifestyle__{field}": params[field]})
         cost, available = "housing__budget", "housing__move_in"
     else:
-        queryset = location_filter(rooms_for(request.user), params.get("location"), "location")
+        queryset = location_filter(rooms_for(user), params.get("location"), "location")
+        if paying_guest is True:
+            queryset = queryset.filter(room_type="pg")
+        elif paying_guest is False:
+            queryset = queryset.exclude(room_type="pg")
         cost, available = "rent", "available_from"
     if params.get("catalog"):
         account_field = "user__is_demo" if people else "owner__is_demo"
@@ -67,19 +67,65 @@ def discover(request, people=False):
         queryset = queryset.filter(**{f"{cost}__lte": params["budget"]})
     if params.get("move_in"):
         queryset = queryset.filter(**{f"{available}__lte": params["move_in"]})
-    queryset = queryset.order_by(cost if params.get("sort") == "price" else "-created_at", "pk")
-    ranked = people and current and not params.get("sort")
-    if ranked:
-        candidates = []
-        for person in queryset[:500]:
-            person.match = compatibility(current, person)
-            candidates.append(person)
-        queryset = sorted(candidates, key=lambda item: item.match.score if item.match.score is not None else -1, reverse=True)
-    page = Paginator(queryset, 12).get_page(request.GET.get("page"))
-    if people and current and params.get("sort"):
-        for person in page:
-            person.match = compatibility(current, person)
-    return render(request, "discover.html", {"form": form, "page": page, "people_mode": people, "ranked": ranked})
+    return queryset, cost
+
+
+def mixed_results(request, params):
+    rooms, room_cost = filtered_results(request.user, params)
+    people, person_cost = filtered_results(request.user, params, people=True)
+    room_refs = rooms.order_by().values("pk", "created_at", cost=F(room_cost), kind=Value("room"))
+    person_refs = people.order_by().values("pk", "created_at", cost=F(person_cost), kind=Value("person"))
+    sort = "cost" if params.get("sort") == "price" else "-created_at"
+    page = Paginator(room_refs.union(person_refs, all=True).order_by(sort, "kind", "pk"), 12).get_page(request.GET.get("page"))
+    references = list(page)
+    room_by_id = rooms.in_bulk([row["pk"] for row in references if row["kind"] == "room"])
+    person_by_id = people.in_bulk([row["pk"] for row in references if row["kind"] == "person"])
+    page.object_list = [
+        {"kind": row["kind"], "item": (room_by_id if row["kind"] == "room" else person_by_id).get(row["pk"])}
+        for row in references
+    ]
+    return page
+
+
+DISCOVERY_TABS = (
+    ("all", "All listings", "explore"), ("rooms", "Rooms", "rooms"),
+    ("people", "Roommates", "people"), ("pg", "Paying guests", "pg"),
+)
+
+
+def discover(request, mode="rooms"):
+    people = mode == "people"
+    form = SearchForm(request.GET, people=people)
+    if not people:
+        form.fields["sort"].choices = [("", "Default order"), ("new", "Newest"), ("price", "Lowest budget")]
+    form.is_valid()
+    params = form.cleaned_data
+    current = viewer_profile(request.user) if people else None
+    ranked = bool(current and not params.get("sort"))
+    if mode == "all":
+        page = mixed_results(request, params)
+    else:
+        queryset, cost = filtered_results(request.user, params, people=people, paying_guest=mode == "pg")
+        queryset = queryset.order_by(cost if params.get("sort") == "price" else "-created_at", "pk")
+        if ranked:
+            candidates = list(queryset[:500])
+            for person in candidates:
+                person.match = compatibility(current, person)
+            queryset = sorted(candidates, key=lambda item: item.match.score if item.match.score is not None else -1, reverse=True)
+        page = Paginator(queryset, 12).get_page(request.GET.get("page"))
+        if current and not ranked:
+            for person in page:
+                person.match = compatibility(current, person)
+    lifestyle_fields = [form[name] for name in ("occupation", *LIFESTYLE)] if people else []
+    return render(request, "discover.html", {
+        "form": form, "page": page, "mode": mode, "ranked": ranked, "tabs": DISCOVERY_TABS,
+        "title": {"all": "Explore shared living", "rooms": "Find a room",
+                  "people": "Find a roommate", "pg": "Find a paying guest room"}[mode],
+        "lifestyle_fields": lifestyle_fields,
+        "filters_open": bool(form.errors or params.get("move_in") or params.get("catalog")),
+        "lifestyle_open": any(params.get(field.name) for field in lifestyle_fields),
+        "clear_route": next(route for key, _, route in DISCOVERY_TABS if key == mode),
+    })
 
 
 def person(request, pk):

@@ -1,0 +1,28 @@
+{% load room_media %}
+<article class="market-card card">
+  <div class="market-card-main">
+    <div class="market-visual">
+      {% with photo=room.images.first %}
+        {% if photo %}<img src="{{ photo.image|protected_image }}" alt="" loading="lazy">
+        {% else %}<span class="room-door" aria-hidden="true"></span>{% endif %}
+      {% endwith %}
+    </div>
+    <div class="market-card-body">
+      <p class="market-type">{{ room.get_room_type_display }}{% if room.owner.is_demo %} · Fictional listing{% endif %}</p>
+      <h2><a href="{% url 'room' room.pk %}">{{ room.title }}</a></h2>
+      <p class="market-location">{{ room.location }}</p>
+      <dl class="market-facts">
+        <div><dt>Monthly rent</dt><dd>₹{{ room.rent }}</dd></div>
+        <div><dt>Furnishing</dt><dd>{{ room.get_furnishing_display }}</dd></div>
+        <div><dt>Available from</dt><dd>{{ room.available_from|date:"j M Y" }}</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="market-card-footer">
+    <span>{{ room.get_occupancy_display }}</span>
+    <a href="{% url 'room' room.pk %}" class="button secondary small">View listing</a>
+    {% if not room.owner.is_demo and user != room.owner %}
+      <a href="{% url 'room' room.pk %}#connection" class="button small">Connect</a>
+    {% endif %}
+  </div>
+</article>

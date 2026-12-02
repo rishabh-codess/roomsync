@@ -1,7 +1,7 @@
 {% extends 'base.html' %}{% load room_media %}
 {% block title %}{{ person.name }} · RoomSync{% endblock %}
 {% block content %}<section class="shell section narrow"><a href="{% url 'people' %}">All roommates</a>
-<div class="card inset profile-header">
+<div class="card inset profile-header" id="connection">
 {% if person.photo %}<img src="{{ person.photo|protected_image }}" class="avatar" alt="">{% endif %}
 <h1>{{ person.name }}</h1><p>{{ person.occupation }} · {{ person.current_city }}</p>
 {% if person.user.is_demo %}<p class="match">Demo profile · Fictional person</p>{% elif person.user.email_verified_at %}<p class="match">Email verified</p>{% endif %}

@@ -28,7 +28,7 @@ class RoomListing(Timestamped):
     location = models.ForeignKey("core.Location", on_delete=models.PROTECT)
     rent = models.PositiveIntegerField(validators=[MinValueValidator(1)])
     deposit = models.PositiveIntegerField(default=0)
-    room_type = models.CharField(max_length=12, choices=ROOM_TYPES[:2])
+    room_type = models.CharField(max_length=12, choices=[*ROOM_TYPES[:2], ("pg", "Paying guest")])
     furnishing = models.CharField(max_length=14, choices=[
         ("unfurnished", "Unfurnished"), ("partial", "Partly furnished"), ("furnished", "Furnished"),
     ])

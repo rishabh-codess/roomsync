@@ -27,6 +27,12 @@ SAMPLES = (
     ("Faridabad", "Sector 15", "Rohan Verma", "Teacher", "Partly furnished room in Sector 15", 9500, 11000, 18),
 )
 
+PAYING_GUEST_SAMPLES = (
+    ("New Delhi", "Saket", "Saket paying guest room with Wi-Fi", 12500, 7),
+    ("Gurugram", "DLF Phase 3", "Paying guest room near Cyber City", 15500, 10),
+    ("Noida", "Sector 18", "Furnished paying guest room near Sector 18", 13500, 15),
+)
+
 
 class Command(BaseCommand):
     help = "Add clearly labeled fictional rooms and roommate profiles for testing discovery."
@@ -83,4 +89,18 @@ class Command(BaseCommand):
             if created:
                 room.amenities.set(amenities[key] for key in ("Kitchen access", "Wi-Fi"))
 
-        self.stdout.write(self.style.SUCCESS(f"Demo catalog ready: {len(SAMPLES)} rooms and {len(SAMPLES)} profiles."))
+        for index, (city, area, title, rent, days) in enumerate(PAYING_GUEST_SAMPLES, start=1):
+            owner = user_model.objects.get(username=f"roomsync_catalog_demo_{index:02d}", is_demo=True)
+            room, created = RoomListing.objects.get_or_create(owner=owner, title=title, defaults={
+                "description": f"Fictional example of a furnished paying guest room in {area}.",
+                "location": Location.objects.get(city=city, locality=area),
+                "rent": rent, "deposit": rent, "room_type": "pg", "occupancy": "one",
+                "furnishing": "furnished", "available_from": today + timedelta(days=days),
+                "status": RoomListing.Status.PUBLISHED,
+            })
+            if created:
+                room.amenities.add(amenities["Wi-Fi"])
+
+        self.stdout.write(self.style.SUCCESS(
+            f"Demo catalog ready: {len(SAMPLES) + len(PAYING_GUEST_SAMPLES)} listings and {len(SAMPLES)} profiles."
+        ))

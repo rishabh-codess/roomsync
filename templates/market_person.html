@@ -1,0 +1,28 @@
+{% load room_media %}
+<article class="market-card card">
+  <div class="market-card-main">
+    <div class="market-visual market-avatar">
+      {% if person.photo %}<img src="{{ person.photo|protected_image }}" alt="" loading="lazy">
+      {% else %}<span aria-hidden="true">{{ person.name|slice:":1" }}</span>{% endif %}
+    </div>
+    <div class="market-card-body">
+      <p class="market-type">Roommate{% if person.user.is_demo %} · Demo profile{% endif %}</p>
+      <h2><a href="{% url 'person' person.pk %}">{{ person.name }}</a></h2>
+      <p class="market-location">{{ person.housing.location }}</p>
+      <dl class="market-facts">
+        <div><dt>Monthly budget</dt><dd>₹{{ person.housing.budget }}</dd></div>
+        <div><dt>Looking for</dt><dd>{{ person.housing.intention_labels|default:person.occupation }}</dd></div>
+        {% if person.housing.move_in %}<div><dt>Move-in</dt><dd>{{ person.housing.move_in|date:"j M Y" }}</dd></div>{% endif %}
+      </dl>
+    </div>
+  </div>
+  <div class="market-card-footer">
+    {% if person.match and person.match.score != None %}
+      <span class="match">{{ person.match.score }}% compatibility</span>
+    {% elif not person.user.is_demo and person.user.email_verified_at %}<span>Email verified</span>{% endif %}
+    <a href="{% url 'person' person.pk %}" class="button secondary small">View profile</a>
+    {% if not person.user.is_demo and user != person.user %}
+      <a href="{% url 'person' person.pk %}#connection" class="button small">Connect</a>
+    {% endif %}
+  </div>
+</article>

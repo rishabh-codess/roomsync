@@ -200,13 +200,22 @@ class Workflows(TestCase):
     def test_demo_catalog_can_be_seeded_twice_and_filtered(self):
         for _ in range(2):
             call_command("seed_demo_catalog", stdout=StringIO())
-        self.assertEqual(RoomListing.objects.filter(owner__is_demo=True).count(), 12)
+        self.assertEqual(RoomListing.objects.filter(owner__is_demo=True).count(), 15)
         self.assertEqual(Profile.objects.filter(user__is_demo=True).count(), 12)
         query = {"location": "Saket", "budget": 20000, "move_in": timezone.localdate() + timedelta(days=16)}
         room_results = self.client.get(reverse("rooms"), query)
         self.assertContains(room_results, "Quiet private room near Saket Metro")
         self.assertContains(room_results, "Furnished room with a balcony")
         self.assertNotContains(room_results, "Large room in a two-bedroom flat")
+        self.assertNotContains(room_results, "Saket paying guest room with Wi-Fi")
+        pg_results = self.client.get(reverse("pg"), query)
+        self.assertContains(pg_results, "Saket paying guest room with Wi-Fi")
+        self.assertNotContains(pg_results, "Furnished room with a balcony")
+        mixed = self.client.get(reverse("explore"), {**query, "sort": "price"})
+        self.assertContains(mixed, "Saket paying guest room with Wi-Fi")
+        self.assertContains(mixed, "Anaya Mehta")
+        self.assertContains(mixed, "Quiet private room near Saket Metro")
+        self.assertEqual(mixed.context["page"].paginator.count, 5)
         self.assertNotContains(self.client.get(reverse("rooms"), {**query, "catalog": "live"}), "Fictional listing")
         people_results = self.client.get(reverse("people"), {**query, "catalog": "demo", "sleep": "Early riser"})
         self.assertContains(people_results, "Anaya Mehta")

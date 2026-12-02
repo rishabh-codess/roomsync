@@ -1,27 +1,61 @@
 {% extends 'base.html' %}
-{% block title %}{% if people_mode %}Find a roommate{% else %}Find a room{% endif %} · RoomSync{% endblock %}
-{% block content %}<section class="shell discovery-page">
-<header class="discovery-header">
-  <p class="eyebrow">Delhi NCR</p>
-  <h1>{% if people_mode %}Find a roommate{% else %}Find a room{% endif %}</h1>
-  <nav class="discovery-switch" aria-label="Discovery type">
-    <a href="{% url 'rooms' %}{% querystring page=None %}"{% if not people_mode %} aria-current="page"{% endif %}>Rooms</a>
-    <a href="{% url 'people' %}{% querystring page=None %}"{% if people_mode %} aria-current="page"{% endif %}>Roommates</a>
-  </nav>
-</header>
-<div class="discovery"><aside class="card inset filter-panel"><h2>Filters</h2><form method="get" class="fields">
-{{ form.location.as_field_group }}{{ form.budget.as_field_group }}{{ form.move_in.as_field_group }}{{ form.sort.as_field_group }}{{ form.catalog.as_field_group }}
-{% if people_mode %}<details><summary>Lifestyle and occupation</summary>{% for field in form %}{% if field.name != 'location' and field.name != 'budget' and field.name != 'move_in' and field.name != 'sort' and field.name != 'catalog' %}{{ field.as_field_group }}{% endif %}{% endfor %}</details>{% endif %}
-<div class="filter-actions"><button>Apply filters</button><a href="{% if people_mode %}{% url 'people' %}{% else %}{% url 'rooms' %}{% endif %}">Clear</a></div></form></aside>
-<div class="discovery-results">
-  <p class="result-count" role="status">{{ page.paginator.count }} result{{ page.paginator.count|pluralize }}</p>
-  {% if ranked %}<details class="ranking-note"><summary>How compatibility ranking works</summary><p>RoomSync scores up to 500 recent profiles matching your filters. Choose Newest or Lowest budget to browse all results.</p></details>{% endif %}
-  <div class="cards results">
-{% if people_mode %}{% for person in page %}{% include 'person_card.html' %}{% endfor %}{% else %}{% for room in page %}{% include 'room_card.html' %}{% endfor %}{% endif %}
-{% if not page.object_list %}<p class="empty">There are no results for these filters. Try a different location or a wider budget.</p>{% endif %}</div>
-{% if page.has_other_pages %}<nav class="pagination" aria-label="Results pages">
-{% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Previous</a>{% endif %}
-<span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
-{% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}</nav>{% endif %}
-</div></div></section>{% endblock %}
-
+{% block title %}{{ title }} · RoomSync{% endblock %}
+{% block content %}
+<section class="shell marketplace">
+  <header class="market-intro">
+    <p class="eyebrow">Delhi NCR</p>
+    <h1>{{ title }}</h1>
+    <nav class="market-tabs" aria-label="Listing categories">
+      {% for key, label, route in tabs %}
+        <a href="{% url route %}{% querystring page=None %}"{% if mode == key %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </header>
+  <form method="get" class="market-search" aria-label="Filter listings">
+    <div class="market-fields">
+      <div>{{ form.location.as_field_group }}</div>
+      <div>{{ form.budget.as_field_group }}</div>
+      <div>{{ form.sort.as_field_group }}</div>
+      <button>Apply filters</button>
+    </div>
+    <div class="market-filter-links">
+      <details{% if filters_open or lifestyle_open %} open{% endif %}>
+        <summary>More filters</summary>
+        <div class="market-more">
+          <div>{{ form.move_in.as_field_group }}</div>
+          <div>{{ form.catalog.as_field_group }}</div>
+          {% for field in lifestyle_fields %}<div>{{ field.as_field_group }}</div>{% endfor %}
+        </div>
+        <button class="small">Apply filters</button>
+      </details>
+      {% if request.GET %}<a href="{% url clear_route %}">Clear filters</a>{% endif %}
+    </div>
+  </form>
+  <div class="market-results-header">
+    <p class="result-count" role="status">{{ page.paginator.count }} result{{ page.paginator.count|pluralize }}</p>
+    {% if ranked %}<details class="ranking-note"><summary>How ranking works</summary><p>RoomSync scores up to 500 recent profiles matching your filters. Choose Newest or Lowest budget to browse all results.</p></details>{% endif %}
+  </div>
+  <div class="market-results">
+    {% if mode == 'all' %}
+      {% for result in page %}
+        {% if result.item %}
+          {% if result.kind == 'person' %}{% include 'market_person.html' with person=result.item %}
+          {% else %}{% include 'market_room.html' with room=result.item %}{% endif %}
+        {% endif %}
+      {% endfor %}
+    {% elif mode == 'people' %}
+      {% for person in page %}{% include 'market_person.html' %}{% endfor %}
+    {% else %}
+      {% for room in page %}{% include 'market_room.html' %}{% endfor %}
+    {% endif %}
+    {% if not page.object_list %}<p class="empty">No results match these filters. Try a nearby locality or a higher budget.</p>{% endif %}
+  </div>
+  {% if page.has_other_pages %}
+    <nav class="pagination" aria-label="Results pages">
+      {% if page.has_previous %}<a href="{% querystring page=page.previous_page_number %}">Previous</a>{% endif %}
+      <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a href="{% querystring page=page.next_page_number %}">Next</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>
+{% endblock %}

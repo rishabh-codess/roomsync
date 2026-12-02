@@ -40,6 +40,9 @@ class HousingPreference(Timestamped):
     requirements = models.TextField(max_length=400, blank=True)
     intentions = models.JSONField(default=list)
 
+    def intention_labels(self):
+        return ", ".join(INTENTIONS[key] for key in self.intentions if key in INTENTIONS)
+
 
 LIFESTYLE = {
     "sleep": ("Early riser", "Night owl", "Flexible"),
