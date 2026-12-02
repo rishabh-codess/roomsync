@@ -1,5 +1,18 @@
 {% load room_media %}<article class="card room-card">
-{% with image=room.images.first %}{% if image %}<img class="cover" src="{{ image.image|protected_image }}" loading="lazy" alt="Photo of {{ room.title }}">{% elif room.owner.is_demo %}<div class="cover fallback">Fictional listing</div>{% else %}<div class="cover fallback">Room photo unavailable</div>{% endif %}{% endwith %}
-<div class="inset"><p class="eyebrow">{{ room.location }}</p><h3><a href="{% url 'room' room.pk %}">{{ room.title }}</a></h3>
-<p><strong>₹{{ room.rent }}</strong> / month · {{ room.get_room_type_display }}</p></div></article>
+{% with image=room.images.first %}
+  {% if image %}
+    <img class="cover" src="{{ image.image|protected_image }}" loading="lazy" alt="Photo of {{ room.title }}">
+  {% else %}
+    <div class="room-placeholder"><span class="room-door" aria-hidden="true"></span>
+      <span>{% if room.owner.is_demo %}Fictional listing{% else %}Room photo unavailable{% endif %}</span>
+    </div>
+  {% endif %}
+{% endwith %}
+<div class="inset">
+  <p class="card-location">{{ room.location }}</p>
+  <h3><a href="{% url 'room' room.pk %}">{{ room.title }}</a></h3>
+  <p class="room-meta">{{ room.get_room_type_display }} · Available {{ room.available_from|date:"j M" }}</p>
+  <p class="card-price"><strong>₹{{ room.rent }}</strong> <span>/ month</span></p>
+</div>
+</article>
 
