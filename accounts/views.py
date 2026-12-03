@@ -13,6 +13,7 @@ from django.urls import reverse
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from core.security import rate_limit
+from .mobile import configured
 
 User = get_user_model()
 logger = logging.getLogger(__name__)
@@ -89,7 +90,7 @@ def resend(request):
 @login_required
 def settings_page(request):
     profile = getattr(request.user, "profile", None)
-    return render(request, "settings.html", {"profile": profile})
+    return render(request, "settings.html", {"profile": profile, "sms_enabled": configured()})
 
 
 @login_required

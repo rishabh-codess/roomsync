@@ -57,6 +57,9 @@ LANGUAGE_CODE = "en-in"
 TIME_ZONE = "Asia/Kolkata"
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+TWILIO_API_KEY_SID = os.getenv("TWILIO_API_KEY_SID", "").strip()
+TWILIO_API_KEY_SECRET = os.getenv("TWILIO_API_KEY_SECRET", "").strip()
+TWILIO_VERIFY_SERVICE_SID = os.getenv("TWILIO_VERIFY_SERVICE_SID", "").strip()
 DISPOSABLE_EMAIL_DOMAINS = {
     domain.strip().lower() for domain in os.getenv(
         "DISPOSABLE_EMAIL_DOMAINS", "mailinator.com,yopmail.com,10minutemail.com,guerrillamail.com"

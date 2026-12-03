@@ -5,6 +5,21 @@
 {% if user.email_verified_at %}<p>Email verified.</p>{% else %}<form method="post" action="{% url 'resend' %}">{% csrf_token %}<button>Resend verification link</button></form>{% endif %}
 <form method="post" action="{% url 'request-review' %}">{% csrf_token %}<button class="secondary">Request staff review</button></form>
 <a href="{% url 'password_reset' %}">Reset password</a></div>
+<section class="card inset" id="mobile"><h2>Mobile verification</h2>
+{% if user.mobile_verified_at %}<p>Verified mobile ending in {{ user.mobile_suffix }}.</p>{% endif %}
+{% if not sms_enabled %}<p>SMS verification is awaiting activation.</p>
+{% elif not user.email_verified_at %}<p>Confirm your email above to verify your mobile number.</p>
+{% else %}
+{% if request.session.mobile_challenge %}
+<form method="post" action="{% url 'mobile-check' %}">{% csrf_token %}
+<label for="mobile-code">Code sent to the number ending in {{ request.session.mobile_challenge.suffix }}</label>
+<input id="mobile-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required>
+<button>Verify code</button></form>{% endif %}
+<form method="post" action="{% url 'mobile-send' %}">{% csrf_token %}
+<label for="mobile-number">Indian mobile number (+91)</label>
+<input id="mobile-number" name="phone" type="tel" autocomplete="tel" maxlength="22" required>
+<p>Twilio will send a verification text. Your number stays off your public profile.</p>
+<button>Send SMS code</button></form>{% endif %}</section>
 <div class="card inset"><h2>Profile visibility</h2>{% if profile.onboarded %}<form method="post" action="{% url 'privacy' %}">{% csrf_token %}
 <label><input type="checkbox" name="visible" value="yes" {% if profile.discoverable %}checked{% endif %}> Show my profile in discovery</label><button>Save visibility</button></form>
 {% else %}<a href="{% url 'onboarding' 1 %}">Complete profile</a>{% endif %}</div>

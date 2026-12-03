@@ -3,6 +3,7 @@ from django.contrib.auth import views as auth
 from django.urls import path
 from django.views.generic import TemplateView
 from accounts import views as accounts
+from accounts import mobile
 from connections import views as connections
 from core import views as core
 from core.media import serve_image
@@ -17,6 +18,8 @@ def auth_form(view, title, **kwargs):
 
 
 urlpatterns = [
+    path("settings/mobile/send/", mobile.send_code, name="mobile-send"),
+    path("settings/mobile/check/", mobile.check_code, name="mobile-check"),
     path("images/<path:name>/", serve_image, name="protected-image"),
     path("", core.home, name="home"),
     path("safety/", TemplateView.as_view(template_name="safety.html"), name="safety"),
