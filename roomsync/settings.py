@@ -71,6 +71,8 @@ USE_CLOUD_MEDIA = bool(os.getenv("AWS_STORAGE_BUCKET_NAME"))
 if USE_CLOUD_MEDIA:
     STORAGES["default"] = {"BACKEND": "storages.backends.s3.S3Storage",
                            "OPTIONS": {"default_acl": None, "querystring_auth": True, "file_overwrite": False,
+                                       "bucket_name": os.environ["AWS_STORAGE_BUCKET_NAME"],
+                                       "region_name": os.getenv("AWS_S3_REGION_NAME") or None,
                                        "endpoint_url": os.getenv("AWS_S3_ENDPOINT_URL")}}
 EMAIL_BACKEND = ("django.core.mail.backends.console.EmailBackend" if DEBUG and not os.getenv("EMAIL_HOST")
                  else "django.core.mail.backends.smtp.EmailBackend")
