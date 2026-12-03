@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load room_media %}
-{% block title %}{{ room.title }} · RoomSync{% endblock %}
+{% block title %}{{ room.title }} · Homie{% endblock %}
 {% block content %}<section class="shell section"><a href="{% if room.room_type == 'pg' %}{% url 'pg' %}{% else %}{% url 'rooms' %}{% endif %}">Back to listings</a>
 <p class="eyebrow">{{ room.location }}</p><h1>{{ room.title }}</h1>
 {% if room.owner.is_demo %}<p class="match">Demo listing · Fictional room</p>{% endif %}

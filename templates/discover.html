@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ title }} · RoomSync{% endblock %}
+{% block title %}{{ title }} · Homie{% endblock %}
 {% block content %}
 <section class="shell marketplace">
   <header class="market-intro">
@@ -33,7 +33,7 @@
   </form>
   <div class="market-results-header">
     <p class="result-count" role="status">{{ page.paginator.count }} result{{ page.paginator.count|pluralize }}</p>
-    {% if ranked %}<details class="ranking-note"><summary>How ranking works</summary><p>RoomSync scores up to 500 recent profiles matching your filters. Choose Newest or Lowest budget to browse all results.</p></details>{% endif %}
+    {% if ranked %}<details class="ranking-note"><summary>How ranking works</summary><p>Homie scores up to 500 recent profiles matching your filters. Choose Newest or Lowest budget to browse all results.</p></details>{% endif %}
   </div>
   <div class="market-results">
     {% if mode == 'all' %}
@@ -48,7 +48,7 @@
     {% else %}
       {% for room in page %}{% include 'market_room.html' %}{% endfor %}
     {% endif %}
-    {% if not page.object_list %}<p class="empty">No results match these filters. Try a nearby locality or a higher budget.</p>{% endif %}
+    {% if not page.object_list %}<p class="empty">No results match these filters. Try a nearby locality or a higher budget.{% if request.GET %} <a href="{% url clear_route %}">Show all results</a>{% endif %}</p>{% endif %}
   </div>
   {% if page.has_other_pages %}
     <nav class="pagination" aria-label="Results pages">

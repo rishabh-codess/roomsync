@@ -34,7 +34,7 @@ def send_verification(request, user):
     token = signing.dumps([user.pk, user.email], salt="email-verification")
     link = request.build_absolute_uri(reverse("verify", args=[token]))
     try:
-        send_mail("Verify your RoomSync email", f"Confirm your RoomSync email at {link}",
+        send_mail("Verify your Homie email", f"Confirm your Homie email at {link}",
                   settings.DEFAULT_FROM_EMAIL, [user.email])
     except OSError:
         logger.exception("verification_email_send_failed")

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% block title %}{{ title }} · RoomSync{% endblock %}
+{% block title %}{{ title }} · Homie{% endblock %}
 {% block content %}<section class="shell section narrow"><h1>{{ title }}</h1>
 {% if request.resolver_match.url_name == 'password_reset_done' %}<p>If an active account matches the email you entered, you’ll receive a reset link.</p>
 {% elif request.resolver_match.url_name == 'password_reset_complete' %}<a class="button" href="{% url 'login' %}">Log in</a>

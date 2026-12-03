@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
-{% block title %}Dashboard · RoomSync{% endblock %}
+{% block title %}Dashboard · Homie{% endblock %}
 {% block content %}<section class="shell section">
-<div class="section-head"><div><p class="eyebrow">Your RoomSync</p><h1>{% if profile %}Hi, {{ profile.name }}{% else %}Your dashboard{% endif %}</h1></div><a class="button secondary" href="{% url 'settings' %}">Account settings</a></div>
+<div class="section-head"><div><p class="eyebrow">Your Homie</p><h1>{% if profile %}Hi, {{ profile.name }}{% else %}Your dashboard{% endif %}</h1></div><a class="button secondary" href="{% url 'settings' %}">Account settings</a></div>
 <div class="card inset"><label for="completion">Profile completion · {{ completion }}%</label><progress id="completion" value="{{ completion }}" max="100">{{ completion }}%</progress><a href="{% url 'onboarding' 1 %}">{% if profile.onboarded %}Edit profile{% else %}Complete profile{% endif %}</a></div>
 <div class="section"><div class="section-head"><h2>Your listings</h2><a class="button" href="{% url 'listing-new' %}">List a room</a></div>
 <ul class="plain">{% for room in listings %}<li>

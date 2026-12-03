@@ -1,5 +1,5 @@
 {% extends 'base.html' %}{% load room_media %}
-{% block title %}{{ title }} · RoomSync{% endblock %}
+{% block title %}{{ title }} · Homie{% endblock %}
 {% block content %}<section class="shell section narrow">{% if step %}<nav aria-label="Onboarding progress" class="row">
 {% if step > 1 %}<a href="{% url 'onboarding' 1 %}">About you</a>{% endif %}
 {% if step > 2 %}<a href="{% url 'onboarding' 2 %}">Housing</a>{% endif %}
