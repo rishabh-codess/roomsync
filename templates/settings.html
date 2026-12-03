@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% block title %}Account settings · Homie{% endblock %}
 {% block content %}<section class="shell section narrow"><h1>Account settings</h1>
-<div class="card inset"><h2>Email verification</h2><p>{{ user.email }}</p>
+<div class="card inset"><h2>Email verification</h2><a href="{% url 'safety' %}#verification">What verification means on Homie</a><p>{{ user.email }}</p>
 {% if user.email_verified_at %}<p>Email verified.</p>{% else %}<form method="post" action="{% url 'resend' %}">{% csrf_token %}<button>Resend verification link</button></form>{% endif %}
 <form method="post" action="{% url 'request-review' %}">{% csrf_token %}<button class="secondary">Request staff review</button></form>
 <a href="{% url 'password_reset' %}">Reset password</a></div>

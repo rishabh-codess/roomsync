@@ -5,7 +5,8 @@
 <form method="post" action="{% url 'connection-action' item.pk 'reject' %}">{% csrf_token %}<button class="secondary">Reject</button></form>
 {% else %}<form method="post" action="{% url 'connection-action' item.pk 'withdraw' %}">{% csrf_token %}<button class="secondary">Withdraw</button></form>{% endif %}</div>
 {% elif item.status == 'accepted' %}
-{% if incoming and item.sender_shares or not incoming and item.recipient_shares %}<p>Email <a href="mailto:{{ other.email }}">{{ other.email }}</a></p>{% endif %}
+<p>You can see each other's email once you both choose to share. Either person can stop sharing here.</p>
+{% if item.sender_shares and item.recipient_shares %}<p>Email <a href="mailto:{{ other.email }}">{{ other.email }}</a></p>{% endif %}
 {% if incoming and item.recipient_shares or not incoming and item.sender_shares %}
 <form method="post" action="{% url 'connection-action' item.pk 'revoke' %}">{% csrf_token %}<button class="secondary">Stop sharing my email</button></form>
 {% else %}<form method="post" action="{% url 'connection-action' item.pk 'share' %}">{% csrf_token %}<button class="secondary">Share my email</button></form>{% endif %}

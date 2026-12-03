@@ -159,14 +159,31 @@ class Workflows(TestCase):
         self.assertNotContains(self.client.get(reverse("dashboard")), self.alex.email)
         self.client.post(reverse("connection-action", args=[item.pk, "share"]))
         self.client.force_login(self.alex)
+        self.assertNotContains(self.client.get(reverse("dashboard")), self.sam.email)
+        self.client.post(reverse("connection-action", args=[item.pk, "share"]))
         self.assertContains(self.client.get(reverse("dashboard")), self.sam.email)
-        self.client.post(reverse("report", args=["profile", profile.pk]), {"reason": "Fictional report."})
+        self.client.post(reverse("connection-action", args=[item.pk, "revoke"]))
+        self.assertNotContains(self.client.get(reverse("dashboard")), self.sam.email)
+        self.client.post(reverse("report", args=["profile", profile.pk]), {"reason": "Fictional report.", "category": "safety"})
         self.assertEqual(UserReport.objects.count(), 1)
         self.client.post(reverse("block", args=[self.sam.pk]))
         self.assertEqual(self.client.get(person_url).status_code, 404)
         self.assertNotContains(self.client.get(reverse("dashboard")), self.sam.email)
         item.refresh_from_db()
         self.assertEqual(item.status, ConnectionRequest.Status.CLOSED)
+
+    def test_report_threshold_counts_distinct_pending_reporters(self):
+        url = reverse("report", args=["profile", self.sam_profile.pk])
+        data = {"category": "spam", "reason": "Repeated broker solicitations."}
+        self.client.force_login(self.alex)
+        self.client.post(url, data)
+        self.client.post(url, data)
+        for index in range(2):
+            reporter = User.objects.create_user(f"reporter{index}", f"report{index}@example.test")
+            self.client.force_login(reporter)
+            self.assertFalse(UserReport.objects.filter(escalated=True).exists())
+            self.client.post(url, data)
+        self.assertEqual(UserReport.objects.filter(escalated=True).count(), 4)
 
     def test_database_constraints_and_csrf(self):
         with self.assertRaises(IntegrityError), transaction.atomic():

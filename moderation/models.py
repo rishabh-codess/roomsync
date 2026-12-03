@@ -10,6 +10,14 @@ class UserReport(Timestamped):
     reporter = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
     subject = models.ForeignKey(User, on_delete=models.CASCADE, related_name="+")
     listing = models.ForeignKey("listings.RoomListing", on_delete=models.SET_NULL, null=True, blank=True)
+    class Category(models.TextChoices):
+        HARASSMENT = "harassment", "Harassment or aggression"
+        FAKE = "fake", "Fake profile"
+        SPAM = "spam", "Broker or spam"
+        SAFETY = "safety", "Safety concern"
+
+    category = models.CharField(max_length=16, choices=Category, default=Category.SAFETY)
+    escalated = models.BooleanField(default=False, editable=False)
     reason = models.TextField(max_length=600)
     status = models.CharField(max_length=12, choices=REVIEW, default="pending", db_index=True)
 

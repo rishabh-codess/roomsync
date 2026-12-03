@@ -22,5 +22,5 @@
 {% if messages %}<div class="shell alerts" aria-live="polite">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
 {% block content %}{% endblock %}
 </main>
-<footer><div class="shell foot"><div><a class="brand" href="{% url 'home' %}"><img src="{% static 'homie-mark.png' %}" width="34" height="34" alt="">Homie</a><p>Shared living in Delhi NCR.</p></div><nav aria-label="Footer"><a href="{% url 'rooms' %}">Browse rooms</a><a href="{% url 'people' %}">Browse roommates</a><a href="{% url 'home' %}#safety">Safety</a><a href="{% url 'home' %}#faq">FAQs</a></nav></div></footer>
+<footer><div class="shell foot"><div><a class="brand" href="{% url 'home' %}"><img src="{% static 'homie-mark.png' %}" width="34" height="34" alt="">Homie</a><p>Shared living in Delhi NCR.</p></div><nav aria-label="Footer"><a href="{% url 'rooms' %}">Browse rooms</a><a href="{% url 'people' %}">Browse roommates</a><a href="{% url 'safety' %}">Trust &amp; safety</a><a href="{% url 'home' %}#faq">FAQs</a></nav></div></footer>
 </body></html>

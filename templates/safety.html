@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Trust and safety · Homie{% endblock %}
+{% block content %}
+<article class="shell section narrow">
+  <h1>Trust and safety</h1>
+  <p>Before you connect with a potential roommate, check what their badge covers and decide which details you want to share.</p>
+  <nav class="area-links" aria-label="Safety topics">
+    <a href="#verification">Verification</a><a href="#privacy">Contact privacy</a><a href="#reporting">Report a concern</a><a href="#visit">Flat visits</a>
+  </nav>
+  <section id="verification" class="card inset">
+    <h2>What has been verified?</h2>
+    <p>The current <strong>Email verified</strong> label means the member confirmed access to their email inbox. Identity, employment and criminal history are separate checks.</p>
+    <h3>Planned verification levels</h3>
+    <p>These levels describe how access will work once Homie connects its verification providers.</p>
+    <dl>
+      <dt><strong>Level 0 · Unverified</strong></dt><dd>Browse anonymized listings with approximate locations and private contact details.</dd>
+      <dt><strong>Level 1 · Contact verified</strong></dt><dd>Confirm email and mobile number with one-time codes to complete a lifestyle profile, exchange match requests and message in Homie. Disposable email domains will be screened.</dd>
+      <dt><strong>Level 2 · ID verified</strong></dt><dd>A provider checks a government ID and a live selfie. This level adds a verified profile badge, priority visibility and eligibility for mutual contact sharing.</dd>
+      <dt><strong>Level 3 · Background checked</strong></dt><dd>Members may opt into a third-party clearance check. The planned badge requires a clear result from the past 12 months.</dd>
+    </dl>
+    <p>Optional student and workplace badges are also planned. They will require verification of an academic or employer email address.</p>
+  </section>
+  <section id="privacy" class="section">
+    <h2>Your location and contact details</h2>
+    <p>List your locality. Keep your flat number, phone number and social handles out of public descriptions and photos.</p>
+    <p>After a connection is accepted, both members must choose <strong>Share my email</strong> on their dashboards before either email appears. Choosing <strong>Stop sharing my email</strong> hides both addresses again. Someone who has already seen your address may have saved it.</p>
+  </section>
+  <section id="reporting" class="card inset">
+    <h2>Block or report a member</h2>
+    <p>Use the report action on a profile or listing to flag harassment or aggression, a fake profile, broker activity or spam, or another safety concern. Describe what happened so a moderator can review it.</p>
+    <p>Three distinct members with pending reports about the same account trigger a priority review. Blocking closes your connection and hides you from each other's discovery results.</p>
+  </section>
+  <section id="visit" class="section">
+    <h2>Before a flat visit</h2>
+    <ul><li>Meet in a public place first.</li><li>Tell someone you trust where you are going and when you expect to return. Share your live location with them if you choose.</li><li>Check who owns the property or has authority to let it. Read the lease before paying a deposit.</li></ul>
+  </section>
+  <details><summary>Planned messaging and data safeguards</summary>
+    <p>The planned chat will restrict early links and attachments, filter abusive messages, limit sending frequency and allow reports with message context. Scheduling a visit will bring up the safety checklist.</p>
+    <p>The verification design calls for provider-side document and selfie processing, immediate deletion of raw files after checking, and storage of only reference IDs, verification states and timestamps. Do not upload identity documents as listing or profile photos.</p>
+    <p>Planned backend controls include server-side authorization for each private record and an immutable history of verification changes, report escalations and moderation decisions.</p>
+  </details>
+</article>
+{% endblock %}

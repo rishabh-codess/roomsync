@@ -62,7 +62,15 @@ class ListingAdmin(AuditAdmin, admin.ModelAdmin):
     inlines = [ImageInline]
 
 
-@admin.register(UserReport, VerificationRequest)
+@admin.register(UserReport)
+class ReportAdmin(AuditAdmin, admin.ModelAdmin):
+    list_display = ["pk", "subject", "category", "escalated", "status", "created_at"]
+    list_filter = ["escalated", "status", "category"]
+    ordering = ["-escalated", "-created_at"]
+    readonly_fields = ["reporter", "subject", "category", "reason", "listing", "escalated"]
+
+
+@admin.register(VerificationRequest)
 class ReviewAdmin(AuditAdmin, admin.ModelAdmin):
     list_filter = ["status"]
     list_display = ["pk", "status", "created_at"]

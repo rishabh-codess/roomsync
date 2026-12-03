@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth import views as auth
 from django.urls import path
+from django.views.generic import TemplateView
 from accounts import views as accounts
 from connections import views as connections
 from core import views as core
@@ -18,6 +19,7 @@ def auth_form(view, title, **kwargs):
 urlpatterns = [
     path("images/<path:name>/", serve_image, name="protected-image"),
     path("", core.home, name="home"),
+    path("safety/", TemplateView.as_view(template_name="safety.html"), name="safety"),
     path("healthz/", core.health, name="health"),
     path("staff/login/", rate_limit("admin-login", 10)(admin.site.login)),
     path("staff/", admin.site.urls),

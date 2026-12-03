@@ -25,6 +25,10 @@ class RegistrationForm(UserCreationForm):
 
     def clean_email(self):
         email = self.cleaned_data["email"].lower()
+        domain = email.rsplit("@", 1)[-1]
+        if any(domain == blocked or domain.endswith("." + blocked)
+               for blocked in settings.DISPOSABLE_EMAIL_DOMAINS):
+            raise forms.ValidationError("Use an email address you can keep for account recovery.")
         if User.objects.filter(email__iexact=email).exists():
             raise forms.ValidationError("An account already uses this email.")
         return email

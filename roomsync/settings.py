@@ -57,6 +57,11 @@ LANGUAGE_CODE = "en-in"
 TIME_ZONE = "Asia/Kolkata"
 USE_TZ = True
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+DISPOSABLE_EMAIL_DOMAINS = {
+    domain.strip().lower() for domain in os.getenv(
+        "DISPOSABLE_EMAIL_DOMAINS", "mailinator.com,yopmail.com,10minutemail.com,guerrillamail.com"
+    ).split(",") if domain.strip()
+}
 STATIC_URL = "/static/"
 STATIC_ROOT = BASE_DIR / "staticfiles"
 STATICFILES_DIRS = [BASE_DIR / "static"]
