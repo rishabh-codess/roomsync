@@ -3,12 +3,12 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Find a room and people to share it with in Delhi NCR.">
 <title>{% block title %}Homie · Find your kind of home{% endblock %}</title>
-<link rel="icon" type="image/png" href="{% static 'homie-mark.png' %}">
+<link rel="icon" type="image/png" href="{% static 'homie-icon.png' %}">
 <link rel="stylesheet" href="{% static 'roomsync.css' %}"><script src="{% static 'roomsync.js' %}" defer></script></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="shell navigation">
-<a class="brand" href="{% url 'home' %}"><img src="{% static 'homie-mark.png' %}" width="34" height="34" alt="">Homie</a>
+<a class="brand" href="{% url 'home' %}"><img src="{% static 'homie-icon.png' %}" width="34" height="34" alt="">Homie</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
 <nav id="main-nav" aria-label="Main navigation">
 <a href="{% url 'explore' %}"{% if request.resolver_match.url_name == 'explore' %} aria-current="page"{% endif %}>Explore</a>
@@ -22,5 +22,5 @@
 {% if messages %}<div class="shell alerts" aria-live="polite">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
 {% block content %}{% endblock %}
 </main>
-<footer><div class="shell foot"><div><a class="brand" href="{% url 'home' %}"><img src="{% static 'homie-mark.png' %}" width="34" height="34" alt="">Homie</a><p>Shared living in Delhi NCR.</p></div><nav aria-label="Footer"><a href="{% url 'rooms' %}">Browse rooms</a><a href="{% url 'people' %}">Browse roommates</a><a href="{% url 'safety' %}">Trust &amp; safety</a><a href="{% url 'home' %}#faq">FAQs</a></nav></div></footer>
+<footer><div class="shell foot"><div><a class="brand footer-logo" href="{% url 'home' %}"><img src="{% static 'homie-logo.png' %}" loading="lazy" width="148" height="148" alt="Homie — Find Roommates, Flats, PGs and Rooms"></a><p>Shared living in Delhi NCR.</p></div><nav aria-label="Footer"><a href="{% url 'rooms' %}">Browse rooms</a><a href="{% url 'people' %}">Browse roommates</a><a href="{% url 'safety' %}">Trust &amp; safety</a><a href="{% url 'home' %}#faq">FAQs</a></nav></div></footer>
 </body></html>

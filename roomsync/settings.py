@@ -84,6 +84,9 @@ if USE_CLOUD_MEDIA:
                                        "endpoint_url": os.getenv("AWS_S3_ENDPOINT_URL")}}
 EMAIL_BACKEND = ("django.core.mail.backends.console.EmailBackend" if DEBUG and not os.getenv("EMAIL_HOST")
                  else "django.core.mail.backends.smtp.EmailBackend")
+BREVO_API_KEY = os.getenv("BREVO_API_KEY", "").strip()
+if BREVO_API_KEY:
+    EMAIL_BACKEND = "accounts.email_backend.BrevoBackend"
 EMAIL_HOST = os.getenv("EMAIL_HOST", "localhost")
 EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER", "")
 EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD", "")

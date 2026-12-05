@@ -63,9 +63,11 @@ class Workflows(TestCase):
         user = User.objects.get(username="new_member")
         self.assertIsNone(user.email_verified_at)
         self.assertEqual(len(mail.outbox), 1)
-        token = signing.dumps([user.pk, user.email], salt="email-verification")
-        self.assertEqual(self.client.get(reverse("verify", args=[token])).status_code, 200)
-        self.client.post(reverse("verify", args=[token]))
+        from urllib.parse import urlsplit
+        verification_url = next(line for line in mail.outbox[0].body.splitlines() if line.startswith("http"))
+        verify_path = urlsplit(verification_url).path
+        self.assertEqual(self.client.get(verify_path).status_code, 200)
+        self.client.post(verify_path)
         user.refresh_from_db()
         self.assertIsNotNone(user.email_verified_at)
         self.assertTrue(self.client.login(username=user.username, password=password))
@@ -73,7 +75,6 @@ class Workflows(TestCase):
         self.assertRedirects(self.client.post(reverse("password_reset"), {"email": user.email}),
                              reverse("password_reset_done"))
         reset_path = next(line for line in mail.outbox[-1].body.splitlines() if line.startswith("http"))
-        from urllib.parse import urlsplit
         confirmation = self.client.get(urlsplit(reset_path).path)
         self.assertEqual(confirmation.status_code, 302)
         new_password = "A!DifferentPassword99"
