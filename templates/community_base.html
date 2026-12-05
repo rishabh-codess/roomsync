@@ -1,0 +1,22 @@
+{% extends 'base.html' %}{% load static %}
+{% block body_class %}member-page{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="{% static 'dashboard.css' %}">{% endblock %}
+{% block header %}
+<header class="member-bar"><div class="member-nav">
+  <a class="member-brand" href="{% url 'home' %}"><img src="{% static 'homie-icon.png' %}" width="34" height="34" alt="">Homie</a>
+  <form class="member-search" action="{% url 'explore' %}" role="search">
+    <input type="search" name="location" aria-label="Search rooms and roommates by locality" placeholder="Search by locality, e.g. Saket" maxlength="100">
+    <button>Search</button>
+  </form>
+  <details class="member-menu"><summary>Menu</summary><nav aria-label="Homie menu">
+    <a href="{% url 'rooms' %}">Find a room</a><a href="{% url 'people' %}">Find a roommate</a>
+    {% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Dashboard</a>
+    <a href="{% url 'listing-new' %}">List a room</a>
+    <a href="{% url 'dashboard' %}#connections">Connection requests</a><a href="{% url 'dashboard' %}#saved">Saved items</a>
+    <a href="{% url 'settings' %}">Account settings</a><a href="{% url 'safety' %}">Trust and safety</a>
+    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
+    {% else %}<a href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Create account</a>
+    <a href="{% url 'safety' %}">Trust and safety</a>{% endif %}
+  </nav></details>
+</div></header>
+{% endblock %}

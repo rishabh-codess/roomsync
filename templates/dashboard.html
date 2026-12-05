@@ -1,21 +1,5 @@
-{% extends 'base.html' %}{% load static %}
+{% extends 'community_base.html' %}
 {% block title %}Dashboard · Homie{% endblock %}
-{% block body_class %}member-page{% endblock %}
-{% block page_styles %}<link rel="stylesheet" href="{% static 'dashboard.css' %}">{% endblock %}
-{% block header %}
-<header class="member-bar"><div class="member-nav">
-  <a class="member-brand" href="{% url 'home' %}"><img src="{% static 'homie-icon.png' %}" width="34" height="34" alt="">Homie</a>
-  <form class="member-search" action="{% url 'explore' %}" role="search">
-    <input type="search" name="location" aria-label="Search rooms and roommates by locality" placeholder="Search by locality, e.g. Saket" maxlength="100">
-    <button>Search</button>
-  </form>
-  <details class="member-menu"><summary>Menu</summary><nav aria-label="Dashboard menu">
-    <a href="#connections">Connection requests</a><a href="#saved">Saved items</a>
-    <a href="{% url 'settings' %}">Account settings</a><a href="{% url 'safety' %}">Trust and safety</a>
-    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Log out</button></form>
-  </nav></details>
-</div></header>
-{% endblock %}
 {% block content %}<section class="member-dashboard">
 <header class="member-profile">
   {% include 'profile_avatar.html' with person=profile portrait_class='member-avatar' %}
