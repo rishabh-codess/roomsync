@@ -4,10 +4,10 @@
 <meta name="description" content="Find a room and people to share it with in Delhi NCR.">
 <title>{% block title %}Homie · Find your kind of home{% endblock %}</title>
 <link rel="icon" type="image/png" href="{% static 'homie-icon.png' %}">
-<link rel="stylesheet" href="{% static 'roomsync.css' %}"><script src="{% static 'roomsync.js' %}" defer></script></head>
-<body>
+<link rel="stylesheet" href="{% static 'roomsync.css' %}"><script src="{% static 'roomsync.js' %}" defer></script>{% block page_styles %}{% endblock %}</head>
+<body class="{% block body_class %}{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="shell navigation">
+{% block header %}<header class="top"><div class="shell navigation">
 <a class="brand" href="{% url 'home' %}"><img src="{% static 'homie-icon.png' %}" width="34" height="34" alt="">Homie</a>
 <button class="menu" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
 <nav id="main-nav" aria-label="Main navigation">
@@ -17,7 +17,7 @@
 {% if user.is_authenticated %}<a href="{% url 'dashboard' %}"{% if request.resolver_match.url_name == 'dashboard' %} aria-current="page"{% endif %}>Dashboard</a><a href="{% url 'listing-new' %}" class="button small">List a room</a>
 <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="text-button">Log out</button></form>
 {% else %}<a href="{% url 'login' %}">Log in</a><a class="button small" href="{% url 'register' %}">Get started</a>{% endif %}
-</nav></div></header>
+</nav></div></header>{% endblock %}
 <main id="main">
 {% if messages %}<div class="shell alerts" aria-live="polite">{% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
 {% block content %}{% endblock %}
