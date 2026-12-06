@@ -67,6 +67,27 @@
 .community-page .market-tabs a { border-radius: 2rem; }
 .community-page .market-card-footer { background: #f3f7f8; }
 .community-page .market-card-body { overflow-wrap: anywhere; }
+.detail-page { display: grid; gap: 1.15rem; padding-block: 1.6rem 3.5rem; overflow-wrap: anywhere; }
+.detail-page > a:first-child { justify-self: start; color: var(--member-action); font-weight: 650; }
+.detail-hero, .detail-page .profile-summary { padding: clamp(1.2rem, 3vw, 2.3rem); border: 1px solid #edd8d3; border-radius: 16px; background: #fff3ed; }
+.detail-page h1 { font-size: clamp(1.85rem, 4vw, 3.25rem); margin: .2rem 0; line-height: 1.1; }
+.detail-page h2 { font-size: 1.35rem; }
+.detail-hero .match, .detail-identity .match { display: inline-block; margin: .5rem 0 0; }
+.detail-page .gallery { margin: 0; }
+.detail-page .gallery:empty { display: none; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.detail-identity { display: flex; align-items: center; gap: 1rem; }
+.detail-identity p { margin: .3rem 0; }
+.detail-page .amenity-list { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+.amenity-list li { border-radius: .6rem; background: #edf4f5; padding: .3rem .65rem; }
+.detail-page .facts { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .65rem; }
+.detail-page #connection { scroll-margin-top: 9rem; }
+@media (max-width: 680px) {
+    .detail-grid { grid-template-columns: minmax(0,1fr); }
+    .detail-grid aside { grid-row: 1; }
+    .detail-page { gap: .9rem; }
+    .detail-page .row { flex-wrap: wrap; }
+}
 @media (max-width: 640px) {
     .community-page .market-tabs { flex-wrap: wrap; }
     .community-page .market-tabs a { padding-inline: .7rem; }

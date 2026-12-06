@@ -1,10 +1,12 @@
-{% extends 'base.html' %}
+{% extends 'community_base.html' %}
 {% block title %}{{ person.name }} · Homie{% endblock %}
-{% block content %}<section class="shell section narrow"><a href="{% url 'people' %}">All roommates</a>
-<div class="card inset profile-header" id="connection">
-{% include 'profile_avatar.html' with portrait_class='avatar' %}
+{% block body_class %}member-page community-page{% endblock %}
+{% block content %}<section class="shell section detail-page"><a href="{% url 'people' %}">All roommates</a>
+<div class="card inset profile-summary" id="connection">
+<header class="detail-identity">{% include 'profile_avatar.html' with portrait_class='member-avatar' %}<div>
 <h1>{{ person.name }}</h1><p>{{ person.occupation }} · {{ person.current_city }}</p>
 {% if person.user.is_demo %}<p class="match">Demo profile · Fictional person</p>{% elif person.user.email_verified_at %}<p class="match">Email verified</p>{% endif %}
+</div></header>
 <p>{{ person.introduction|linebreaksbr }}</p>
 {% if person.user.is_demo %}<p>Use this profile to try search and compatibility filters.</p>
 {% elif user.is_authenticated and user != person.user %}<div class="row">
@@ -12,9 +14,9 @@
 <form method="post" action="{% url 'save-item' 'profile' person.pk %}">{% csrf_token %}
 <input type="hidden" name="saved" value="{% if saved %}no{% else %}yes{% endif %}"><button class="secondary">{% if saved %}Remove saved profile{% else %}Save profile{% endif %}</button></form></div>
 {% elif not user.is_authenticated %}<a class="button" href="{% url 'login' %}?next={{ request.path|urlencode }}">Log in to connect</a>{% endif %}</div>
-<div class="card inset"><h2>Housing preferences</h2><p>{{ person.housing.location }} · ₹{{ person.housing.budget }} / month</p>
+<div class="detail-grid"><div class="card inset"><h2>Housing preferences</h2><p>{{ person.housing.location }} · ₹{{ person.housing.budget }} / month</p>
 {% if person.housing.move_in %}<p>Move-in {{ person.housing.move_in }}</p>{% endif %}<p>{{ person.housing.get_room_type_display }} {{ person.housing.get_occupancy_display }}</p><p>{{ person.housing.requirements|linebreaksbr }}</p>
-<h2>Everyday routines</h2><dl class="facts">{% for label, value in lifestyle %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% empty %}<dd>No routines shared yet.</dd>{% endfor %}</dl></div>
+</div><div class="card inset"><h2>Everyday routines</h2><dl class="facts">{% for label, value in lifestyle %}<dt>{{ label }}</dt><dd>{{ value }}</dd>{% empty %}<dd>No routines shared yet.</dd>{% endfor %}</dl></div></div>
 {% if match and match.score != None %}<div class="card inset"><h2>{{ match.score }}% compatibility</h2>
 <dl class="facts">{% for label, score in match.breakdown.items %}<dt>{{ label }}</dt><dd>{{ score }}%</dd>{% endfor %}</dl>
 {% for reason in match.explanations %}<p>{{ reason }}</p>{% endfor %}</div>{% endif %}

@@ -1,11 +1,13 @@
-{% extends 'base.html' %}{% load room_media %}
+{% extends 'community_base.html' %}{% load room_media %}
 {% block title %}{{ room.title }} · Homie{% endblock %}
-{% block content %}<section class="shell section"><a href="{% if room.room_type == 'pg' %}{% url 'pg' %}{% else %}{% url 'rooms' %}{% endif %}">Back to listings</a>
-<p class="eyebrow">{{ room.location }}</p><h1>{{ room.title }}</h1>
+{% block body_class %}member-page community-page{% endblock %}
+{% block content %}<section class="shell section detail-page"><a href="{% if room.room_type == 'pg' %}{% url 'pg' %}{% else %}{% url 'rooms' %}{% endif %}">Back to listings</a>
+<header class="detail-hero"><p class="eyebrow">{{ room.location }}</p><h1>{{ room.title }}</h1>
 {% if room.owner.is_demo %}<p class="match">Demo listing · Fictional room</p>{% endif %}
+</header>
 <div class="gallery">{% for photo in room.images.all %}<img src="{{ photo.image|protected_image }}" alt="Photo {{ forloop.counter }} of {{ room.title }}">{% endfor %}</div>
-<div class="split"><div><h2>About this room</h2>{{ room.description|linebreaks }}
-<h3>Amenities</h3><ul>{% for amenity in room.amenities.all %}<li>{{ amenity }}</li>{% empty %}<li>No amenities listed yet.</li>{% endfor %}</ul>
+<div class="detail-grid"><div class="card inset detail-description"><h2>About this room</h2>{{ room.description|linebreaks }}
+<h3>Amenities</h3><ul class="amenity-list">{% for amenity in room.amenities.all %}<li>{{ amenity }}</li>{% empty %}<li>No amenities listed yet.</li>{% endfor %}</ul>
 {% if room.house_rules %}<h3>House rules</h3>{{ room.house_rules|linebreaks }}{% endif %}</div>
 <aside id="connection" class="card inset"><h2>₹{{ room.rent }} <small>/ month</small></h2>
 <dl class="facts"><dt>Deposit</dt><dd>₹{{ room.deposit }}</dd><dt>Type</dt><dd>{{ room.get_room_type_display }}</dd>
