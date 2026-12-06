@@ -1,0 +1,23 @@
+<button type="button" class="help-launch" aria-haspopup="dialog" aria-controls="homie-help" hidden>Ask Homie</button>
+<dialog id="homie-help" aria-labelledby="help-title">
+  <header><h2 id="help-title">Ask Homie</h2><form method="dialog"><button aria-label="Close help">Close</button></form></header>
+  <p>Automated help with listings, profiles and account settings.</p>
+  <div class="help-log" role="log" aria-label="Conversation"></div>
+  <div class="help-topics" aria-label="Suggested questions">
+    <button type="button">List a room</button><button type="button">Create a profile</button><button type="button">Verify email</button>
+  </div>
+  <form class="help-question"><label for="help-input">Your question</label>
+    <input id="help-input" maxlength="250" autocomplete="off" required><button>Ask</button>
+  </form>
+  <template id="help-answers">
+    <a href="{% url 'listing-new' %}" data-terms="list a room|listing|publish|rent out|host|offer a room|upload photos">Open the listing form, add your locality, rent and photos, then save. Review your draft before publishing it.</a>
+    <a href="{% url 'onboarding' 1 %}" data-terms="create a profile|profile|avatar|lifestyle|onboarding">Complete About you, Housing and Lifestyle, then save your roommate profile. Your photo is optional.</a>
+    <a href="{% url 'settings' %}" data-terms="email|verify|verification">In account settings, choose Resend verification link. Open the email from Homie and select Confirm email.</a>
+    <a href="{% url 'password_reset' %}" data-terms="password|reset|forgot">Enter your account email on the password reset page, then follow the link in your inbox.</a>
+    <a href="{% url 'settings' %}#mobile" data-terms="mobile|phone|sms|otp">Mobile verification is optional. Account settings shows whether SMS verification is available.</a>
+    <a href="{% url 'rooms' %}" data-terms="find a room|rooms|search|budget|filter|pg">Browse room listings and filter by locality, monthly budget and move-in date.</a>
+    <a href="{% url 'people' %}" data-terms="roommate|flatmate|compatibility|match">Browse roommates by location and budget. Open a profile to see housing preferences and everyday routines.</a>
+    <a href="{% url 'dashboard' %}" data-terms="connect|request|share contact|dashboard">Use your dashboard to review connection requests. After acceptance, both people can choose to share their email.</a>
+    <a href="{% url 'safety' %}" data-terms="safety|safe|fraud|scam|block|report|harassment">Open the member's profile or listing to report a concern. Blocking a member closes your connection. Read the safety guide for more.</a>
+  </template>
+</dialog>

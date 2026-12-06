@@ -47,7 +47,7 @@ def edit(request, pk=None):
                     ListingImage.objects.create(listing=listing, image=photo)
                 messages.success(request, "Listing saved.")
                 return redirect("room", pk=listing.pk)
-    return render(request, "form.html", {"title": "Edit listing" if room else "Create a listing", "form": form,
+    return render(request, "housing_editor.html", {"title": "Edit listing" if room else "Create a listing", "form": form,
                                            "submit": "Save listing", "room": room})
 
 

@@ -318,3 +318,18 @@ footer { background: #eeeff6; }
     .home-hero .hero-image { display: none; }
     .home-hero .hero-copy { padding-bottom: 2.2rem; }
 }
+
+.help-launch[hidden] { display: none; }
+.help-launch { position: fixed; z-index: 6; right: 1rem; bottom: max(.75rem,env(safe-area-inset-bottom)); background: #096774; color: white; border: 2px solid white; border-radius: 2rem; box-shadow: 0 3px 14px #172a4033; }
+#homie-help { width: min(26rem,94vw); max-height: 88dvh; overflow: auto; padding: 1.2rem; color: #192842; border: 1px solid #d9e1e7; border-radius: 16px; }
+#homie-help::backdrop { background: #14243d66; }
+#homie-help header, .help-topics { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+#homie-help header { justify-content: space-between; }
+#homie-help h2 { font-family: inherit; font-size: 1.45rem; line-height: 1.2; margin: 0; }
+.help-topics button, #homie-help header button { background: #edf4f5; color: #12525a; }
+.help-log { max-height: 32dvh; overflow: auto; overflow-wrap: anywhere; }
+.help-log p { background: #edf4f5; border-radius: 12px; padding: .7rem; }
+.help-log .help-prompt { margin-left: 12%; background: #fff1ec; }
+.help-question { margin-top: 1rem; display: grid; grid-template-columns: 1fr auto; gap: .45rem; }
+.help-question label { grid-column: 1 / -1; }
+body:has(.help-launch) footer { padding-bottom: 4.5rem; }

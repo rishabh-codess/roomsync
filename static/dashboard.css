@@ -104,3 +104,19 @@
     .housing-actions a { min-height: 0; padding: 1rem; }
     .mobile-status { flex-wrap: wrap; }
 }
+
+.community-page .editor-page { max-width: 52rem; padding: 1.5rem 0 4rem; }
+.editor-title { margin: 1rem 0; padding: clamp(1rem,3vw,2rem); background: #fff3ed; border: 1px solid #edd8d3; border-radius: 16px; }
+.editor-title h1 { font-size: clamp(1.85rem,4vw,2.8rem); margin: .25rem 0; }
+.editor-steps { display: flex; gap: .5rem; flex-wrap: wrap; list-style: none; padding: 0; margin: 1rem 0 0; }
+.editor-steps li { padding: .3rem .7rem; border-radius: 2rem; background: white; }
+.editor-steps [aria-current] { background: var(--member-action); color: white; font-weight: bold; }
+.editor-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.2rem; }
+.editor-fields > div { min-width: 0; overflow-wrap: anywhere; }
+.editor-fields input, .editor-fields select, .editor-fields textarea { max-width: 100%; font-size: 1rem; }
+.editor-wide { grid-column: 1 / -1; }
+.editor-submit { border-top: 1px solid var(--member-line); margin-top: 1.25rem; padding-top: 1rem; }
+@media(max-width:640px) {
+    .editor-fields { grid-template-columns: minmax(0,1fr); }
+    .editor-submit button { width: 100%; }
+}

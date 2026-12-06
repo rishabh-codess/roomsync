@@ -1,0 +1,26 @@
+{% extends 'community_base.html' %}{% load room_media %}
+{% block body_class %}member-page community-page{% endblock %}
+{% block title %}{{ title }} · Homie{% endblock %}
+{% block content %}
+<section class="shell editor-page">
+  <a href="{% url 'dashboard' %}">Back to dashboard</a>
+  <header class="editor-title">
+    <p class="eyebrow">{% if step %}Roommate profile · Step {{ step }} of 3{% else %}Room listing{% endif %}</p>
+    <h1>{{ title }}</h1>
+    {% if step %}<nav aria-label="Profile steps"><ol class="editor-steps">
+      <li {% if step == 1 %}aria-current="step"{% endif %}>{% if step > 1 %}<a href="{% url 'onboarding' 1 %}">About you</a>{% else %}About you{% endif %}</li>
+      <li {% if step == 2 %}aria-current="step"{% endif %}>{% if step > 2 %}<a href="{% url 'onboarding' 2 %}">Housing</a>{% else %}Housing{% endif %}</li>
+      <li {% if step == 3 %}aria-current="step"{% endif %}>Lifestyle</li>
+    </ol></nav>{% endif %}
+  </header>
+  <form method="post" enctype="multipart/form-data" class="editor-form card inset" data-loading>
+    {% csrf_token %}{{ form.non_field_errors }}
+    <div class="editor-fields">
+    {% for field in form %}<div {% if field.widget_type == 'textarea' or field.widget_type == 'checkboxselectmultiple' or field.name == 'photos' or field.name == 'photo' %}class="editor-wide"{% endif %}>{{ field.as_field_group }}</div>{% endfor %}
+    </div>
+    <div class="previews" aria-live="polite"></div>
+    <div class="editor-submit"><button>{{ submit }}</button></div>
+  </form>
+{% if room.images.exists %}<h2>Current photos</h2><div class="cards">{% for image in room.images.all %}<article class="card inset">
+<img src="{{ image.image|protected_image }}" alt="Listing photo"><form method="post" action="{% url 'listing-action' room.pk 'remove-photo' %}" data-confirm="Remove this photo?">{% csrf_token %}<input type="hidden" name="photo" value="{{ image.pk }}"><button class="secondary">Remove photo</button></form>
+</article>{% endfor %}</div>{% endif %}</section>{% endblock %}

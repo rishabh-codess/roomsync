@@ -23,4 +23,5 @@
 {% block content %}{% endblock %}
 </main>
 <footer><div class="shell foot"><div><a class="brand footer-logo" href="{% url 'home' %}"><img src="{% static 'homie-logo.png' %}" loading="lazy" width="148" height="148" alt="Homie — Find Roommates, Flats, PGs and Rooms"></a><p>Shared living in Delhi NCR.</p></div><nav aria-label="Footer"><a href="{% url 'rooms' %}">Browse rooms</a><a href="{% url 'people' %}">Browse roommates</a><a href="{% url 'safety' %}">Trust &amp; safety</a><a href="{% url 'home' %}#faq">FAQs</a></nav></div></footer>
+{% include 'help_chat.html' %}
 </body></html>

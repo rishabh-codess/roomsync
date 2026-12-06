@@ -1,4 +1,44 @@
 document.documentElement.classList.add("js");
+const help = document.querySelector("#homie-help");
+const launchHelp = document.querySelector(".help-launch");
+if (help && launchHelp && typeof help.showModal === "function") {
+    launchHelp.hidden = false;
+    launchHelp.addEventListener("click", () => help.showModal());
+    const log = help.querySelector(".help-log");
+    const input = help.querySelector("#help-input");
+    const answers = Array.from(help.querySelector("template").content.querySelectorAll("a"));
+    function reply(question) {
+        const words = question.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        if (!words) return;
+        const ranked = answers.map(answer => ({
+            answer,
+            score: Math.max(0, ...answer.dataset.terms.split("|").map(term =>
+                (" " + words + " ").includes(" " + term + " ") ? term.length : 0))
+        })).sort((a, b) => b.score - a.score);
+        const prompt = document.createElement("p");
+        prompt.className = "help-prompt";
+        prompt.textContent = question;
+        const response = document.createElement("p");
+        if (ranked[0].score) {
+            const answer = ranked[0].answer;
+            const link = document.createElement("a");
+            link.href = answer.href;
+            link.textContent = "Open page";
+            response.append(answer.textContent + " ", link);
+        } else {
+            response.textContent = "I can help with room listings, roommate profiles, verification, passwords and safety. Which topic do you need?";
+        }
+        log.append(prompt, response);
+        log.scrollTop = log.scrollHeight;
+        input.value = "";
+    }
+    help.querySelector(".help-question").addEventListener("submit", event => {
+        event.preventDefault();
+        reply(input.value.trim());
+    });
+    help.querySelectorAll(".help-topics button").forEach(button =>
+        button.addEventListener("click", () => reply(button.textContent)));
+}
 const menu = document.querySelector(".menu");
 const navigation = document.querySelector("#main-nav");
 menu?.addEventListener("click", () => {

@@ -37,6 +37,6 @@ def onboarding(request, step=1):
             messages.success(request, "Your profile has been updated.")
             return redirect("dashboard")
         return redirect("onboarding", step=step + 1)
-    return render(request, "form.html", {"form": form, "title": title, "step": step,
+    return render(request, "housing_editor.html", {"form": form, "title": title, "step": step,
                                           "submit": "Continue" if step < 3 else "Save profile"})
 
