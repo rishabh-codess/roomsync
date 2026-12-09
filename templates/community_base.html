@@ -3,12 +3,12 @@
 {% block page_styles %}<link rel="stylesheet" href="{% static 'dashboard.css' %}">{% endblock %}
 {% block header %}
 <header class="member-bar"><div class="member-nav">
-  <a class="member-brand" href="{% url 'home' %}"><img src="{% static 'homie-icon.png' %}" width="34" height="34" alt="">Homie</a>
+  <a class="member-brand" href="{% url 'home' %}"><img src="{% static 'homie-icon.png' %}" width="34" height="34" alt="">HOMIE</a>
   <form class="member-search" action="{% url 'explore' %}" role="search">
     <input type="search" name="location" aria-label="Search rooms and roommates by locality" placeholder="Search by locality, e.g. Saket" maxlength="100">
     <button>Search</button>
   </form>
-  <details class="member-menu"><summary>Menu</summary><nav aria-label="Homie menu">
+  <details class="member-menu"><summary>Menu</summary><nav aria-label="HOMIE menu">
     <a href="{% url 'rooms' %}">Find a room</a><a href="{% url 'people' %}">Find a roommate</a>
     {% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Dashboard</a>
     <a href="{% url 'listing-new' %}">List a room</a>

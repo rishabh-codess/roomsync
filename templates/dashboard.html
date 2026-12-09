@@ -1,5 +1,5 @@
 {% extends 'community_base.html' %}
-{% block title %}Dashboard · Homie{% endblock %}
+{% block title %}Dashboard · HOMIE{% endblock %}
 {% block content %}<section class="member-dashboard">
 <header class="member-profile">
   {% include 'profile_avatar.html' with person=profile portrait_class='member-avatar' %}
@@ -7,7 +7,7 @@
   {% if user.email_verified_at %}<span class="verified-pill">✓ Email verified</span>{% else %}<a href="{% url 'settings' %}">Verify email</a>{% endif %}</div></div>
   <a class="member-edit" href="{% url 'onboarding' 1 %}">Edit profile</a>
 </header>
-<div class="mobile-status"><div><strong>Mobile verification</strong><p>{% if user.mobile_verified_at %}Verified mobile ending in {{ user.mobile_suffix }}{% else %}Optional for your Homie account{% endif %}</p></div><a href="{% url 'settings' %}#mobile">View status →</a></div>
+<div class="mobile-status"><div><strong>Mobile verification</strong><p>{% if user.mobile_verified_at %}Verified mobile ending in {{ user.mobile_suffix }}{% else %}Optional for your HOMIE account{% endif %}</p></div><a href="{% url 'settings' %}#mobile">View status →</a></div>
 <section class="housing-actions" aria-label="Housing actions">
   <a href="{% url 'onboarding' 1 %}"><span>Looking for a place?</span><strong>{% if profile.onboarded %}Update your room preferences{% else %}Create your room-wanted profile{% endif %} →</strong><small>Profile {{ completion }}% complete</small></a>
   <a href="{% url 'listing-new' %}"><span>Have a spare room?</span><strong>List your room →</strong><small>Add photos, rent and availability</small></a>

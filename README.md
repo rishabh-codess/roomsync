@@ -1,10 +1,18 @@
-# RoomSync
+# HOMIE
 
-RoomSync helps adults in Delhi NCR find available rooms, meet potential roommates, and connect around shared housing preferences.
+HOMIE helps adults in Delhi NCR find available rooms, meet potential roommates, and connect around shared housing preferences.
+
+[![Django CI](https://github.com/rishabh-codess/roomsync/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/rishabh-codess/roomsync/actions/workflows/ci.yml)
+
+[Open the HOMIE demo](https://roomsync-f9ns.onrender.com/). The free web service may take about a minute to wake up after inactivity.
+
+![HOMIE homepage for Delhi NCR](docs/screenshots/home.png)
+
+![Browse rooms on HOMIE](docs/screenshots/rooms.png)
 
 ## Run on Windows
 
-Run the commands in PowerShell from the RoomSync directory. Use the full path to your Python 3.13 executable if the Windows launcher points to the Microsoft Store.
+Run the commands in PowerShell from the HOMIE directory. Use the full path to your Python 3.13 executable if the Windows launcher points to the Microsoft Store.
 
 ```powershell
 py -3.13 -m venv .venv
@@ -19,6 +27,8 @@ Open http://127.0.0.1:8000. Development uses SQLite unless you set a PostgreSQL 
 To access Django Admin, run `manage.py createsuperuser` with the same Python executable, then visit `/staff/`.
 
 ## Tests
+
+The Django suite passes 120 tests with 88% application statement coverage. To reproduce the measurement, install `coverage` and run `python -m coverage run manage.py test`, followed by `python -m coverage report`.
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py check

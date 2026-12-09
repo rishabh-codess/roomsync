@@ -1,5 +1,5 @@
 {% extends 'community_base.html' %}
-{% block title %}{{ title }} · Homie{% endblock %}
+{% block title %}{{ title }} · HOMIE{% endblock %}
 {% block body_class %}member-page community-page{% endblock %}
 {% block content %}
 <section class="shell marketplace">
@@ -34,7 +34,7 @@
   </form>
   <div class="market-results-header">
     <p class="result-count" role="status">{{ page.paginator.count }} result{{ page.paginator.count|pluralize }}</p>
-    {% if ranked %}<details class="ranking-note"><summary>How ranking works</summary><p>Homie scores up to 500 recent profiles matching your filters. Choose Newest or Lowest budget to browse all results.</p></details>{% endif %}
+    {% if ranked %}<details class="ranking-note"><summary>How ranking works</summary><p>HOMIE scores up to 500 recent profiles matching your filters. Choose Newest or Lowest budget to browse all results.</p></details>{% endif %}
   </div>
   <div class="market-results">
     {% if mode == 'all' %}

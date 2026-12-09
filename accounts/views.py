@@ -39,7 +39,7 @@ def send_verification(request, user):
     token = signing.dumps([user.pk, user.email], salt="email-verification")
     link = request.build_absolute_uri(reverse("verify", args=[token]))
     try:
-        send_mail("Verify your Homie email", f"Confirm your email address to connect with roommates on Homie.\n\n"
+        send_mail("Verify your HOMIE email", f"Confirm your email address to connect with roommates on HOMIE.\n\n"
                   f"{link}\n\nThis link expires in 24 hours. If you didn't request it, you can ignore this email.",
                   settings.DEFAULT_FROM_EMAIL, [user.email])
     except OSError:

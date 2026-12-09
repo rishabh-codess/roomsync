@@ -12,7 +12,7 @@ def address(value):
 
 
 class BrevoBackend(BaseEmailBackend):
-    """Deliver Homie's account emails through Brevo's HTTPS API."""
+    """Deliver HOMIE's account emails through Brevo's HTTPS API."""
 
     def send_messages(self, email_messages):
         sent = 0

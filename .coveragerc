@@ -1,0 +1,6 @@
+[run]
+source = accounts, connections, core, listings, matching, moderation, notifications, profiles, roomsync
+omit =
+    */migrations/*
+    */tests.py
+    */test_*.py

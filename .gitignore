@@ -8,3 +8,4 @@ staticfiles/
 .pgdata/
 .pytest_cache/
 .deps/
+.coverage

@@ -1,6 +1,6 @@
 # HTTP interface
 
-RoomSync serves HTML using Django sessions. Every state-changing form uses POST and requires a CSRF token. An authenticated request may still return 403 or 404 when the account lacks permission to act on a resource.
+HOMIE serves HTML using Django sessions. Every state-changing form uses POST and requires a CSRF token. An authenticated request may still return 403 or 404 when the account lacks permission to act on a resource.
 
 | Method | Route | Behavior |
 | --- | --- | --- |

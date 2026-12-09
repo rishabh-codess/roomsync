@@ -1,6 +1,6 @@
-<button type="button" class="help-launch" aria-haspopup="dialog" aria-controls="homie-help" hidden>Ask Homie</button>
+<button type="button" class="help-launch" aria-haspopup="dialog" aria-controls="homie-help" hidden>Ask HOMIE</button>
 <dialog id="homie-help" aria-labelledby="help-title">
-  <header><h2 id="help-title">Ask Homie</h2><form method="dialog"><button aria-label="Close help">Close</button></form></header>
+  <header><h2 id="help-title">Ask HOMIE</h2><form method="dialog"><button aria-label="Close help">Close</button></form></header>
   <p>Automated help with listings, profiles and account settings.</p>
   <div class="help-log" role="log" aria-label="Conversation"></div>
   <div class="help-topics" aria-label="Suggested questions">
@@ -12,7 +12,7 @@
   <template id="help-answers">
     <a href="{% url 'listing-new' %}" data-terms="list a room|listing|publish|rent out|host|offer a room|upload photos">Open the listing form, add your locality, rent and photos, then save. Review your draft before publishing it.</a>
     <a href="{% url 'onboarding' 1 %}" data-terms="create a profile|profile|avatar|lifestyle|onboarding">Complete About you, Housing and Lifestyle, then save your roommate profile. Your photo is optional.</a>
-    <a href="{% url 'settings' %}" data-terms="email|verify|verification">In account settings, choose Resend verification link. Open the email from Homie and select Confirm email.</a>
+    <a href="{% url 'settings' %}" data-terms="email|verify|verification">In account settings, choose Resend verification link. Open the email from HOMIE and select Confirm email.</a>
     <a href="{% url 'password_reset' %}" data-terms="password|reset|forgot">Enter your account email on the password reset page, then follow the link in your inbox.</a>
     <a href="{% url 'settings' %}#mobile" data-terms="mobile|phone|sms|otp">Mobile verification is optional. Account settings shows whether SMS verification is available.</a>
     <a href="{% url 'rooms' %}" data-terms="find a room|rooms|search|budget|filter|pg">Browse room listings and filter by locality, monthly budget and move-in date.</a>

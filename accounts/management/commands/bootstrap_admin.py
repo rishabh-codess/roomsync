@@ -47,4 +47,4 @@ class Command(BaseCommand):
             ) from exc
         except IntegrityError as exc:
             raise CommandError("The administrator username or email is already in use.") from exc
-        self.stdout.write(self.style.SUCCESS("RoomSync administrator created. Remove the bootstrap variables."))
+        self.stdout.write(self.style.SUCCESS("HOMIE administrator created. Remove the bootstrap variables."))
