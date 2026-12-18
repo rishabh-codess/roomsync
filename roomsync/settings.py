@@ -9,7 +9,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
 DEBUG = os.getenv("DEBUG", "true").lower() == "true"
 SECRET_KEY = os.getenv("SECRET_KEY") or ("django-insecure-homie-local-development-only" if DEBUG else "")
-DATABASE_URL = os.getenv("DATABASE_URL")
+# The existing Render Blueprint supplies its own DATABASE_URL for legacy deployments.
+DATABASE_URL = os.getenv("HOMIE_NEON_TARGET") or os.getenv("DATABASE_URL")
 if not DEBUG and (not SECRET_KEY or not DATABASE_URL):
     raise ImproperlyConfigured("Production requires SECRET_KEY and DATABASE_URL.")
 
