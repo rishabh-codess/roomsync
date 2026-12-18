@@ -4,6 +4,10 @@
 <meta name="description" content="Find a room and people to share it with in Delhi NCR.">
 <title>{% block title %}HOMIE · Find your kind of home{% endblock %}</title>
 <link rel="icon" type="image/png" href="{% static 'homie-icon.png' %}">
+<link rel="manifest" href="{% url 'app-manifest' %}">
+<link rel="apple-touch-icon" href="{% static 'homie-192.png' %}">
+<meta name="theme-color" content="#ae3947">
+<script defer src="{% static 'install.js' %}"></script>
 <link rel="stylesheet" href="{% static 'roomsync.css' %}"><script src="{% static 'roomsync.js' %}" defer></script>{% block page_styles %}{% endblock %}</head>
 <body class="{% block body_class %}{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>

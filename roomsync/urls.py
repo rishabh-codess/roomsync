@@ -18,6 +18,10 @@ def auth_form(view, title, **kwargs):
 
 
 urlpatterns = [
+    path("manifest.webmanifest", TemplateView.as_view(
+        template_name="manifest.webmanifest", content_type="application/manifest+json"), name="app-manifest"),
+    path("sw.js", TemplateView.as_view(
+        template_name="sw.js", content_type="text/javascript"), name="app-worker"),
     path("settings/mobile/send/", mobile.send_code, name="mobile-send"),
     path("settings/mobile/check/", mobile.check_code, name="mobile-check"),
     path("images/<path:name>/", serve_image, name="protected-image"),

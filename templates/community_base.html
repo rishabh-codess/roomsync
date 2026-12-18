@@ -9,6 +9,10 @@
     <button>Search</button>
   </form>
   <details class="member-menu"><summary>Menu</summary><nav aria-label="HOMIE menu">
+    <div id="install-option" hidden>
+      <button type="button" id="install-app">Install HOMIE</button>
+      <p id="install-guide" hidden>In Safari, tap Share, choose Add to Home Screen, then tap Add.</p>
+    </div>
     <a href="{% url 'rooms' %}">Find a room</a><a href="{% url 'people' %}">Find a roommate</a>
     {% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Dashboard</a>
     <a href="{% url 'listing-new' %}">List a room</a>
