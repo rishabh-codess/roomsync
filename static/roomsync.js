@@ -1,4 +1,14 @@
 document.documentElement.classList.add("js");
+// A missing private object must not obscure the remaining room photos.
+for (const image of document.querySelectorAll(".gallery img")) {
+    const unavailable = () => {
+        const message = document.createElement("p");
+        message.textContent = "Photo unavailable";
+        image.replaceWith(message);
+    };
+    image.addEventListener("error", unavailable, {once: true});
+    if (image.complete && !image.naturalWidth) unavailable();
+}
 const help = document.querySelector("#homie-help");
 const launchHelp = document.querySelector(".help-launch");
 if (help && launchHelp && typeof help.showModal === "function") {

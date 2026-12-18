@@ -1,6 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth import views as auth
 from django.urls import path
+from django_otp.plugins.otp_totp.models import TOTPDevice
 from django.views.generic import TemplateView
 from accounts import views as accounts
 from accounts import mobile, staff
@@ -14,8 +15,6 @@ from profiles import views as profiles
 
 
 # Authenticator seeds must never be editable through the password-based admin.
-from django_otp.plugins.otp_totp.models import TOTPDevice
-
 if admin.site.is_registered(TOTPDevice):
     admin.site.unregister(TOTPDevice)
 

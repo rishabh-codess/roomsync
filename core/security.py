@@ -8,6 +8,7 @@ from django.core.files.base import ContentFile
 from django.db import transaction
 from django.http import HttpResponse
 from django.utils import timezone
+from unicodedata import normalize
 from django.utils.crypto import salted_hmac
 from PIL import Image, ImageOps, UnidentifiedImageError
 from .models import RateBucket
@@ -20,7 +21,7 @@ def rate_limit(scope, limit=8, *, field=None, daily=False):
             if request.method == "POST":
                 identity = request.user.pk if request.user.is_authenticated else request.META.get("REMOTE_ADDR", "")
                 if field:
-                    identity = salted_hmac(scope, request.POST.get(field, "").strip().casefold()).hexdigest()
+                    identity = salted_hmac(scope, normalize("NFKC", request.POST.get(field, "")).strip().casefold()).hexdigest()
                 now = timezone.now().replace(minute=0, second=0, microsecond=0)
                 if daily:
                     now = now.replace(hour=0)
