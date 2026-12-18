@@ -6,3 +6,4 @@ python-dotenv>=1.1,<2
 whitenoise>=6.9,<7
 gunicorn>=23,<26; sys_platform != "win32"
 django-storages[s3]>=1.14,<2
+django-otp==1.8.1

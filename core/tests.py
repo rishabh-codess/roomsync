@@ -214,7 +214,8 @@ class Workflows(TestCase):
         response = self.client.post("/staff/login/?next=/staff/", {
             "username": config["ROOMSYNC_ADMIN_USERNAME"], "password": config["ROOMSYNC_ADMIN_PASSWORD"],
         })
-        self.assertRedirects(response, admin_index)
+        self.assertRedirects(response, admin_index, fetch_redirect_response=False)
+        self.assertRedirects(self.client.get(admin_index), "/staff/verify/")
 
     def test_demo_catalog_can_be_seeded_twice_and_filtered(self):
         for _ in range(2):

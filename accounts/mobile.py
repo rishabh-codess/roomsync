@@ -60,6 +60,7 @@ def reserve_sms(digest):
 @require_POST
 @sensitive_post_parameters("phone")
 @rate_limit("mobile-send", 3)
+@rate_limit("mobile-daily", 6, daily=True)
 def send_code(request):
     if not configured() or not request.user.email_verified_at:
         return notice(request, "SMS verification requires an enabled service and a confirmed email.")
@@ -87,7 +88,7 @@ def send_code(request):
 @login_required
 @require_POST
 @sensitive_post_parameters("code")
-@rate_limit("mobile-check", 8)
+@rate_limit("mobile-check", 5)
 def check_code(request):
     pending = request.session.get("mobile_challenge", {})
     if not configured() or not request.user.email_verified_at or pending.get("owner") != request.user.pk or pending.get("expires", 0) <= timezone.now().timestamp():

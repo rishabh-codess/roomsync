@@ -1,0 +1,22 @@
+plugins {
+    id 'com.android.application' version '8.11.1'
+}
+
+android {
+    namespace 'in.homie.roomsync'
+    compileSdk 36
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    defaultConfig {
+        applicationId 'in.homie.roomsync'
+        minSdk 26
+        targetSdk 36
+        versionCode 2
+        versionName '1.1'
+    }
+}

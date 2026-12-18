@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Privacy and account deletion · HOMIE{% endblock %}
+{% block content %}<article class="shell section narrow"><h1>Privacy and account deletion</h1>
+<section class="card inset"><h2>Delete your HOMIE account</h2>
+<p>On the web or in the app, open <a href="{% url 'settings' %}#delete">Account settings</a>, select Delete account, enter your current password and confirm. This permanently removes your account, profile and room listings. We request deletion of their photos from storage. Copies in backups may remain until those backups expire.</p>
+<p>Signed out? <a href="{% url 'login' %}">Sign in</a> or <a href="{% url 'password_reset' %}">reset your password</a> using your registered email.</p></section>
+<h2>What HOMIE uses</h2>
+<p>We use your username, email, password hash and verification status to maintain your account. Session and security cookies support sign-in and form protection. We use profile preferences, locality, photos, budgets, listings and connections to show rooms and potential roommates. Reports and security records support moderation and abuse prevention.</p>
+<p>Other visitors can see published listing details and visible profile information. Keep private details out of descriptions and pictures. You can hide your profile in account settings. Saved Android searches stay on your device until replaced or app data is cleared.</p>
+<h2>Storage and delivery</h2><p>Render hosts HOMIE, Neon stores application records, Cloudflare R2 stores uploaded images and Brevo delivers account email. Optional mobile verification, when enabled, sends your phone number to Twilio and stores a digest and final digits.</p>
+<p>Account data is kept while your account exists. Security logs, moderation records and backups can outlast account deletion. For account concerns, use the staff review request in <a href="{% url 'settings' %}">settings</a>.</p></article>{% endblock %}

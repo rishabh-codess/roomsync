@@ -1,5 +1,7 @@
 import logging
 from django.db import transaction
+from django.core.files.storage import default_storage
+from .models import PendingMediaDeletion
 from django.db.models.signals import post_delete, post_save, pre_save
 from django.dispatch import receiver
 from listings.models import ListingImage
@@ -11,14 +13,22 @@ logger = logging.getLogger(__name__)
 def remove_media(field):
     storage, name = field.storage, field.name
 
-    def remove():
-        try:
-            storage.delete(name)
-        except Exception:
-            logger.exception("media_delete_failed")
-
     if name:
-        transaction.on_commit(remove)
+        job, _ = PendingMediaDeletion.objects.get_or_create(name=name)
+        transaction.on_commit(lambda: delete_media(job, storage), robust=True)
+
+
+def delete_media(job, storage=default_storage):
+    if (Profile.objects.filter(photo=job.name).exists()
+            or ListingImage.objects.filter(image=job.name).exists()):
+        job.delete()
+        return
+    try:
+        storage.delete(job.name)
+    except Exception:
+        logger.error("media_delete_pending job=%s", job.pk)
+    else:
+        job.delete()
 
 
 @receiver(post_delete, sender=Profile)

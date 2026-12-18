@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.contrib.auth import get_user_model, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import UserCreationForm
+from django.contrib.sessions.models import Session
 from django.core import signing
 from django.db import IntegrityError, transaction
 from django.core.mail import send_mail
@@ -86,6 +87,17 @@ def resend(request):
     if not request.user.email_verified_at:
         send_verification(request, request.user)
     return redirect("settings")
+
+
+@login_required
+@require_POST
+@rate_limit("logout-all", 3)
+def logout_all(request):
+    for session in Session.objects.filter(expire_date__gt=timezone.now()).iterator():
+        if session.get_decoded().get("_auth_user_id") == str(request.user.pk):
+            session.delete()
+    logout(request)
+    return redirect("login")
 
 
 @login_required

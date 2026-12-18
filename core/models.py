@@ -21,6 +21,11 @@ class Location(Timestamped):
         return f"{self.locality}, {self.city}"
 
 
+class PendingMediaDeletion(models.Model):
+    name = models.CharField(max_length=512, unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
 class RateBucket(models.Model):
     key = models.CharField(max_length=64, primary_key=True)
     window = models.DateTimeField(db_index=True)

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}<section class="shell section narrow"><h1>Staff verification</h1>
+<form class="card inset" method="post">{% csrf_token %}
+{% if key or enrolled %}
+{% if key %}<p>Add HOMIE to your authenticator as a time-based account. Enter this private setup key within ten minutes.</p><p><code>{{ key }}</code></p>{% endif %}
+<label>Authenticator code<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+<button>Verify and continue</button>
+{% else %}
+{% if sent %}<label>Eight-digit code from your staff email<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="8"></label><button>Continue</button>{% endif %}
+<button name="send" value="1">Email setup code</button>{% endif %}</form>
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button>Sign out</button></form>
+</section>{% endblock %}
