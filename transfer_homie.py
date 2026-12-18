@@ -17,7 +17,7 @@ def tables(cursor):
 
 
 def digest(cursor, table):
-    cursor.execute(sql.SQL("SELECT to_jsonb(t)::text FROM {} t ORDER BY id").format(sql.Identifier(table)))
+    cursor.execute(sql.SQL('SELECT to_jsonb(t)::text FROM {} t ORDER BY to_jsonb(t)::text COLLATE "C"').format(sql.Identifier(table)))
     data = hashlib.sha256()
     for row, in cursor:
         data.update(row.encode() + b"\n")
@@ -45,11 +45,14 @@ with psycopg.connect(source) as origin, transaction.atomic():
         for name in names:
             table = sql.Identifier(name)
             src.execute(sql.SQL("SELECT * FROM {} LIMIT 0").format(table))
+            has_id = any(c.name == "id" for c in src.description)
             columns = sql.SQL(", ").join(sql.Identifier(c.name) for c in src.description)
             with src.copy(sql.SQL("COPY {} ({}) TO STDOUT").format(table, columns)) as reader:
                 with dst.cursor.copy(sql.SQL("COPY {} ({}) FROM STDIN").format(table, columns)) as writer:
                     for block in reader:
                         writer.write(block)
+            if not has_id:
+                continue
             src.execute("SELECT pg_get_serial_sequence(%s, 'id')", (name,))
             sequence = src.fetchone()[0]
             if sequence:
